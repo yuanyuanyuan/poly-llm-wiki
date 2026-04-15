@@ -1,6 +1,7 @@
 import typer
 
 from polywiki.commands.abort import abort_command
+from polywiki.commands.cleanup import cleanup_command
 from polywiki.commands.confirm import confirm_command
 from polywiki.commands.diff import diff_command
 from polywiki.commands.ingest import ingest_command
@@ -26,3 +27,4 @@ app.command(name="manifest")(manifest_command)
 app.command(name="diff")(diff_command)
 app.command(name="confirm")(confirm_command)
 app.command(name="abort")(abort_command)
+app.command(name="cleanup")(cleanup_command)
