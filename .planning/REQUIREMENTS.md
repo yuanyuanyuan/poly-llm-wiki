@@ -22,9 +22,9 @@
 
 - [x] **PREV-01**: System materializes `.polywiki/preview/<batch-id>/wiki/` as ordinary markdown files that humans and AI CLIs can edit directly.
 - [x] **PREV-02**: System emits `.polywiki/preview/<batch-id>/manifest.json` with the frozen `version`, `batch_id`, `source_path`, `changes`, and `warnings` contract.
-- [ ] **PREV-03**: `polywiki manifest <batch-id>` validates schema, infers missing `title` and `is_new`, and normalizes mismatched `create` vs `update`.
-- [ ] **PREV-04**: Manifest validation warns on missing required sections or banned terms without blocking when the schema defines them as warnings.
-- [ ] **PREV-05**: Manifest validation fails fast for missing required fields, duplicate paths, invalid `wiki/` targets, or deletion of non-existent files.
+- [x] **PREV-03**: `polywiki manifest <batch-id>` validates schema, infers missing `title` and `is_new`, and normalizes mismatched `create` vs `update`.
+- [x] **PREV-04**: Manifest validation warns on missing required sections or banned terms without blocking when the schema defines them as warnings.
+- [x] **PREV-05**: Manifest validation fails fast for missing required fields, duplicate paths, invalid `wiki/` targets, or deletion of non-existent files.
 
 ### Review & Apply
 
@@ -38,7 +38,7 @@
 ### Rules & Output
 
 - [x] **RULE-01**: Project rules live in a structured `AGENTS.md` YAML file that matches the frozen MVP schema.
-- [ ] **RULE-02**: Template validation checks required H2 sections defined by the chosen template key.
+- [x] **RULE-02**: Template validation checks required H2 sections defined by the chosen template key.
 - [ ] **RULE-03**: All primary commands (`init`, `ingest`, `manifest`, `diff`, `confirm`, `abort`) support stable `--json` success and error envelopes.
 
 ### Quality & Distribution
@@ -80,9 +80,9 @@
 | INGT-04 | Phase 2 | Complete |
 | PREV-01 | Phase 2 | Complete |
 | PREV-02 | Phase 2 | Complete |
-| PREV-03 | Phase 3 | Pending |
-| PREV-04 | Phase 3 | Pending |
-| PREV-05 | Phase 3 | Pending |
+| PREV-03 | Phase 3 | Complete |
+| PREV-04 | Phase 3 | Complete |
+| PREV-05 | Phase 3 | Complete |
 | CONF-01 | Phase 3 | Pending |
 | CONF-02 | Phase 3 | Pending |
 | CONF-03 | Phase 3 | Pending |
@@ -90,7 +90,7 @@
 | CONF-05 | Phase 3 | Pending |
 | CONF-06 | Phase 4 | Pending |
 | RULE-01 | Phase 1 | Complete |
-| RULE-02 | Phase 3 | Pending |
+| RULE-02 | Phase 3 | Complete |
 | RULE-03 | Phase 4 | Pending |
 | QUAL-01 | Phase 4 | Pending |
 | QUAL-02 | Phase 4 | Pending |

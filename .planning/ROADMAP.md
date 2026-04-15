@@ -66,7 +66,7 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01: Implement manifest validation and normalization pipeline
+- [x] 03-01: Implement manifest validation and normalization pipeline
 - [ ] 03-02: Build diff rendering plus `index.md` merge/regeneration rules
 - [ ] 03-03: Implement confirm flow with dirty-worktree guard and Git commit integration
 - [ ] 03-04: Implement abort and rollback flows, including failure cleanup
