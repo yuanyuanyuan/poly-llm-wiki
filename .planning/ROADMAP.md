@@ -1,0 +1,101 @@
+# Roadmap: PolyWiki
+
+## Overview
+
+PolyWiki reaches v1.0 by first locking down project rules and scaffolding, then compiling raw notes into immutable preview batches, then making review/apply flows safe and reversible, and finally hardening the system with stable JSON contracts, tests, cleanup, and install/demo docs.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation & Rule System** - Scaffold the CLI, frozen schemas, and project/global config loading.
+- [ ] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output.
+- [ ] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`.
+- [ ] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts.
+
+## Phase Details
+
+### Phase 1: Foundation & Rule System
+**Goal**: Create the Python CLI skeleton, project bootstrap flow, and rule/config loading that all later commands depend on.
+**Depends on**: Nothing (first phase)
+**Requirements**: INIT-01, INIT-02, INIT-03, RULE-01
+**UI hint**: no
+**Canonical refs**: `.planning/PROJECT.md`, `.planning/REQUIREMENTS.md`, `/home/stark/.gstack/projects/projects/root-auto-optimize-20260414-1040-design-20260415-123234.zh.md`
+**Success Criteria** (what must be TRUE):
+  1. Operator can initialize a new PolyWiki project and see the expected directory scaffold and instruction file.
+  2. Project-level rules load from `AGENTS.md` and override global defaults predictably.
+  3. `polywiki init --json` returns a structured success payload without manual parsing.
+**Plans**: 3 plans
+
+Plans:
+- [ ] 01-01: Scaffold the Python package, Typer app, shared models, and command registry
+- [ ] 01-02: Implement the `init` wizard plus global/project config loading
+- [ ] 01-03: Implement frozen `AGENTS.md` schema parsing and template discovery
+
+### Phase 2: Ingest Preview Compilation
+**Goal**: Build the ingest pipeline that scans supported inputs, suggests templates, and writes immutable preview batches with editable markdown files.
+**Depends on**: Phase 1
+**Requirements**: INGT-01, INGT-02, INGT-03, INGT-04, PREV-01, PREV-02
+**UI hint**: no
+**Canonical refs**: `.planning/research/STACK.md`, `.planning/research/FEATURES.md`, `/home/stark/.gstack/projects/projects/root-auto-optimize-20260414-1040-design-20260415-123234.zh.md`
+**Success Criteria** (what must be TRUE):
+  1. Operator can ingest a file or directory of supported raw inputs and receive a new batch ID.
+  2. Preview batches contain ordinary markdown files plus a machine-readable manifest contract.
+  3. Template suggestions appear in human output and `--json` output for downstream agents.
+**Plans**: 3 plans
+
+Plans:
+- [ ] 02-01: Implement raw discovery and heuristic template suggestion
+- [ ] 02-02: Build preview batch writing and manifest assembly
+- [ ] 02-03: Add ingest command output contracts and immutable batch bookkeeping
+
+### Phase 3: Validation, Diff, and Safe Apply
+**Goal**: Validate manifest contracts, show review diffs, and apply approved preview content into `wiki/` with rollback-safe Git behavior.
+**Depends on**: Phase 2
+**Requirements**: PREV-03, PREV-04, PREV-05, CONF-01, CONF-02, CONF-03, CONF-04, CONF-05, RULE-02
+**UI hint**: no
+**Canonical refs**: `.planning/research/ARCHITECTURE.md`, `.planning/research/PITFALLS.md`, `/home/stark/.gstack/projects/projects/root-auto-optimize-20260414-1040-design-20260415-123234.zh.md`
+**Success Criteria** (what must be TRUE):
+  1. Invalid manifests fail with explicit errors while warning-only issues remain actionable.
+  2. Operator can inspect preview-versus-wiki diffs and confirm only when the repo state is safe.
+  3. Confirm updates `wiki/`, maintains `index.md`, and restores a clean state when commit paths fail.
+**Plans**: 4 plans
+
+Plans:
+- [ ] 03-01: Implement manifest validation and normalization pipeline
+- [ ] 03-02: Build diff rendering plus `index.md` merge/regeneration rules
+- [ ] 03-03: Implement confirm flow with dirty-worktree guard and Git commit integration
+- [ ] 03-04: Implement abort and rollback flows, including failure cleanup
+
+### Phase 4: Hardening, JSON Contracts, and Demo
+**Goal**: Standardize automation contracts, cover edge cases with tests, and document install/demo flows for daily use.
+**Depends on**: Phase 3
+**Requirements**: CONF-06, RULE-03, QUAL-01, QUAL-02
+**UI hint**: no
+**Canonical refs**: `.planning/research/SUMMARY.md`, `.planning/REQUIREMENTS.md`, `/home/stark/.gstack/projects/projects/root-auto-optimize-20260414-1040-design-20260415-123234.zh.md`
+**Success Criteria** (what must be TRUE):
+  1. Every primary command emits stable success and error envelopes in `--json` mode.
+  2. Tests cover manifest validation, confirm/abort recovery, and concurrent preview behavior.
+  3. A new user can source-install the repo and follow a terminal-first demo from raw notes to confirmed wiki changes.
+**Plans**: 3 plans
+
+Plans:
+- [ ] 04-01: Standardize shared JSON responses and error codes across commands
+- [ ] 04-02: Add unit and integration coverage for happy paths and recovery paths
+- [ ] 04-03: Write install docs, demo script, and orphan-preview cleanup tooling
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation & Rule System | 0/3 | Not started | - |
+| 2. Ingest Preview Compilation | 0/3 | Not started | - |
+| 3. Validation, Diff, and Safe Apply | 0/4 | Not started | - |
+| 4. Hardening, JSON Contracts, and Demo | 0/3 | Not started | - |
