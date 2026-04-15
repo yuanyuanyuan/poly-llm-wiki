@@ -49,7 +49,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: Implement raw discovery and heuristic template suggestion
+- [x] 02-01: Implement raw discovery and heuristic template suggestion
 - [ ] 02-02: Build preview batch writing and manifest assembly
 - [ ] 02-03: Add ingest command output contracts and immutable batch bookkeeping
 
