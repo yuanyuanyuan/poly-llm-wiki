@@ -1,11 +1,11 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: milestone
+milestone_name: MVP
 status: complete
-stopped_at: Phase 05 complete
-last_updated: "2026-04-15T13:36:12Z"
-last_activity: 2026-04-15 — Completed Phase 05 verification backfill and milestone audit pass
+stopped_at: v1.0 里程碑已归档
+last_updated: "2026-04-15T13:46:43Z"
+last_activity: 2026-04-15 — 完成 v1.0 里程碑归档并准备下一里程碑规划
 progress:
   total_phases: 5
   completed_phases: 5
@@ -14,35 +14,36 @@ progress:
   percent: 100
 ---
 
-# Project State
+# 项目状态
 
-## Project Reference
+## 项目参考
 
-See: .planning/PROJECT.md (updated 2026-04-15)
+参见：.planning/PROJECT.md（更新于 2026-04-15）
 
-**Core value:** An agent can compile notes into a plain-markdown preview that a human can inspect and explicitly approve before anything reaches the canonical wiki.
-**Current focus:** Milestone wrap-up after Phase 05 audit closure
+**核心价值：** 一个智能体可以将笔记编译成纯 markdown 预览，人类可以在任何内容进入规范 wiki 之前对其进行审查并显式批准。
+**当前重点：** 定义下一里程碑
 
-## Current Position
+## 当前位置
 
-Phase: 05 of 05 (Verification Backfill & Audit Closure)
-Plan: 1 of 1
-Status: Complete
-Last activity: 2026-04-15 — Completed Phase 05 verification backfill and milestone audit pass
-Progress: ██████████ 100%
+里程碑：`v1.0 MVP`（已归档）
+状态：等待下一里程碑规划
+最近完成：Phase 5 审计闭环与里程碑归档
+最后活动：2026-04-15 — 完成 v1.0 里程碑归档并准备下一里程碑规划
+进度：██████████ 100%
 
-## Performance Metrics
+## 绩效指标
 
-**Velocity:**
+**速度：**
 
-- Total plans completed: 14
-- Total plans pending: 0
-- Average duration: 0 min
-- Total execution time: 0.0 hours
+- 完成的计划总数：14
+- 待处理计划总数：0
+- 已归档里程碑：1
+- 平均持续时间：0 分钟
+- 总执行时间：0.0 小时
 
-**By Phase:**
+**按阶段：**
 
-| Phase | Plans | Total | Avg/Plan |
+| 阶段 | 计划 | 总计 | 平均/计划 |
 |-------|-------|-------|----------|
 | 01 | 3 | - | - |
 | 02 | 3 | - | - |
@@ -50,37 +51,45 @@ Progress: ██████████ 100%
 | 04 | 3 | - | - |
 | 05 | 1 | - | - |
 
-**Recent Trend:**
+**最近趋势：**
 
-- Last 5 plans: 04-01, 04-02, 04-03, 05 gap planned, 05-01
-- Trend: Stable
+- 最近 5 个计划：04-01、04-02、04-03、05 缺口计划、05-01
+- 趋势：稳定
 
-*Updated after each plan completion*
+*每次计划完成后更新*
 
-## Accumulated Context
+**里程碑统计：**
 
-### Decisions
+- 阶段：5
+- 计划：14
+- 任务：40
+- Git 提交：58
+- 代码变更：117 files changed, 10043 insertions(+), 12 deletions(-)
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+## 累积上下文
 
-- [Init]: Use standard markdown preview directories rather than an editor-specific format
-- [Init]: Keep Git as the atomicity and rollback substrate for v1.0
-- [Init]: Treat `manifest.json` as the machine-readable contract beside preview files
-- [Phase 02]: Use shared `PageProposal` records to keep preview markdown and manifest `changes[]` aligned
-- [Phase 02]: Expose `polywiki ingest` through the same structured batch result used on disk
-- [Phase 03]: Validate manifests against the current preview workspace rather than trusting stale stored content
-- [Phase 03]: Use Git safety checks plus explicit wiki backups to keep confirm and abort recovery deterministic
-- [Phase 04]: Standardize primary-command JSON failures through a shared envelope with optional details
-- [Phase 04]: Use explicit age-based cleanup for orphan preview batches and ship source-install/demo onboarding artifacts
-- [Audit]: Use one focused follow-up phase to backfill missing verification artifacts in completed phase directories and close the audit blocker
+### 决策
 
-### Blockers/Concerns
+决策记录在 PROJECT.md 的关键决策表中。
+影响当前工作的近期决策：
 
-None currently — the Phase 05 audit blocker is closed and `.planning/v1.0-MILESTONE-AUDIT.md` now passes.
+- [v1.0]：标准 markdown 预览目录 + `manifest.json` 合同组成核心协作边界
+- [v1.0]：Git 作为确认、回滚和恢复的原子性基础
+- [v1.0]：主要命令统一 `--json` 协议，保持 CLI 自动化稳定
+- [v1.0]：预览批次共存、显式清理和终端 demo 成为正式产品承诺的一部分
+- [v1.0]：阶段级验证报告 + 里程碑级审计构成正式完结证据
 
-## Session Continuity
+### 阻碍/顾虑
 
-Last session: 2026-04-15T13:36:12Z
-Stopped at: Phase 05 complete
-Resume file: None
+目前没有 — v1.0 已归档，等待下一里程碑定义。
+
+### 下步建议
+
+- 运行 `/gsd-new-milestone` 定义下一里程碑
+- 如需把阶段目录一并归档，可后续运行 `/gsd-cleanup`
+
+## 会话连续性
+
+上次会话：2026-04-15T13:46:43Z
+停止于：v1.0 里程碑完成归档
+恢复文件：无

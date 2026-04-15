@@ -1,81 +1,73 @@
 # PolyWiki
 
-## What This Is
+## 当前状态
 
-PolyWiki is a local-first, editor-agnostic knowledge compiler for AI-native developers who live in terminal and SSH workflows. It turns curated `raw/` notes into a batch-scoped preview of ordinary markdown files, lets humans or AI CLIs refine that preview, and only writes into the canonical `wiki/` after explicit confirmation and Git-backed safety checks.
+- 已发布版本：`v1.0 MVP`（2026-04-15）
+- 里程碑结果：`5` 个阶段、`14` 个计划、`40` 个任务全部完成，正式审计已通过
+- 当前产品：本地优先、CLI-first 的知识编译器，已支持 `init`、`ingest`、`manifest`、`diff`、`confirm`、`abort`、`cleanup`
+- 发布归档：`.planning/MILESTONES.md`、`.planning/milestones/v1.0-ROADMAP.md`、`.planning/milestones/v1.0-MILESTONE-AUDIT.md`
 
-## Core Value
+## 这是什么
 
-An agent can compile notes into a plain-markdown preview that a human can inspect and explicitly approve before anything reaches the canonical wiki.
+PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生活在终端和 SSH 工作流中的 AI 原生开发者。它将精心筛选的 `raw/` 笔记转换为普通 markdown 文件的批量预览，让人类或 AI CLI 对该预览进行精炼，并且仅在通过显式确认和 Git 支持的安全检查之后，才写入规范的 `wiki/` 目录。
 
-## Requirements
+## 核心价值
 
-### Validated
+一个智能体可以将笔记编译成纯 markdown 预览，人类可以在任何内容进入规范 wiki 之前对其进行审查并显式批准。
 
-- [x] Operators can initialize projects with global defaults plus per-project overrides. *(validated in Phase 1)*
-- [x] Operators can compile supported raw files into immutable preview batches with structured manifests. *(validated in Phase 2)*
-- [x] Humans and AI CLIs can inspect, edit, diff, confirm, or abort preview batches safely. *(validated in Phase 3)*
-- [x] Every confirmed change remains reversible through Git-backed safety and rollback behavior. *(validated in Phase 3)*
-- [x] Operators can rely on stable JSON contracts, cleanup old preview batches, and follow source-install/demo docs. *(validated in Phase 4)*
-- [x] Completed phases 1-4 now have formal verification evidence and the milestone audit passes cleanly. *(validated in Phase 5)*
+## 已验证能力
 
-### Active
+- [x] 使用全局默认值和项目覆盖初始化 PolyWiki 项目。— `v1.0`
+- [x] 将支持的原始文件编译为不可变预览批次与结构化清单。— `v1.0`
+- [x] 通过 `manifest` / `diff` / `confirm` / `abort` 安全地审阅与应用 wiki 变更。— `v1.0`
+- [x] 为主要命令提供稳定的 `--json` 协议、预览清理和终端演示。— `v1.0`
+- [x] 为第 1–4 阶段补齐正式验证证据，并使里程碑审计通过。— `v1.0`
 
-- None — Phase 5 closed the verification-evidence gap and the milestone is ready for wrap-up.
+## 下个里程碑目标
 
-### Out of Scope
+- `QUERY-01`：为 wiki 增加专用查询命令
+- `UNDO-01`：提供围绕安全 Git 恢复的撤销能力
+- `DSL-01`：将项目规则从 YAML 演进为可执行 DSL
+- `MCP-01`：暴露 MCP 服务端以支持工具集成
+- `EDIT-01`：在 CLI 协议稳定后探索编辑器集成
+- `DIST-01`：补齐发布自动化与 PyPI 分发
 
-- Direct LLM invocation — PolyWiki stays provider-agnostic and lets external AI CLIs generate content.
-- Built-in content fetching — `raw/` is supplied by external tools or manual workflows in v1.0.
-- Binary parsing for PDF, image, audio, or video files — only text-like inputs are parsed in v1.0.
-- Non-Git repositories — Git is the atomicity and rollback substrate for the MVP.
-- Editor-specific plugins — VS Code, Obsidian, and other integrations wait until the CLI loop is proven.
+## 不在范围内
 
-## Context
+- 直接调用 LLM — PolyWiki 保持供应商无关，让外部 AI CLI 生成内容。
+- 内置内容获取 — `raw/` 在 v1.0 中由外部工具或手动工作流提供。
+- PDF、图像、音频或视频文件的二进制解析 — v1.0 仅解析文本类输入。
+- 非 Git 仓库 — Git 是 MVP 的原子性和回滚基础。
+- 编辑器特定插件 — VS Code、Obsidian 和其他集成将等到 CLI 循环被验证后再进行。
 
-- The target user is a one-person, AI-native builder juggling product, design, engineering, operations, and learning work.
-- Existing wiki-style note tools do not fit well across WSL, Windows, SSH, and AI CLI workflows, so the core product must not depend on any specific editor.
-- Preview batches must be ordinary markdown directories so humans, VS Code, Neovim, Obsidian, Claude Code, and Codex can all operate on the same artifact.
-- Safety is part of the product promise: blocking confirmation, dirty-worktree checks, rollback, and Git commit history are not optional niceties.
-- The design doc already freezes the MVP contract for `AGENTS.md`, `manifest.json`, `polywiki manifest`, `diff`, `confirm`, `abort`, `--json` output expectations, and source-install onboarding.
+## 背景
 
-## Constraints
+- 目标用户是一人制、AI 原生的构建者，兼顾产品、设计、工程、运营和学习工作。
+- v1.0 已验证“原始笔记 → 预览 → 审核 → 确认”的本地优先闭环在终端与 SSH 工作流中可行。
+- 当前代码基线约为 `4216` 行 Python（`src/` + `tests`），并以 `46 passed` 的回归结果完成里程碑收尾。
+- 规划文档已归档到 `.planning/milestones/`；下一里程碑需要通过 `/gsd-new-milestone` 重新定义需求与路线图。
+- 阶段执行历史继续保留在 `.planning/phases/`；如需搬迁可后续运行 `/gsd-cleanup`。
 
-- **Runtime**: CLI-first on Linux/WSL/SSH — every primary command must work headlessly and support `--json`.
-- **Storage**: Local-first filesystem layout — preview and wiki artifacts remain ordinary files and directories.
-- **Safety**: Human confirmation is mandatory before writing to `wiki/`.
-- **Compatibility**: Project rules live in structured YAML within `AGENTS.md` and must remain forward-compatible with a later DSL.
-- **Scope**: v1.0 excludes content fetching, binary parsing, non-Git support, and editor plugins to keep the core loop shippable.
+## 约束
 
-## Key Decisions
+- **运行时**：CLI 优先于 Linux/WSL/SSH — 每个主要命令必须支持无头运行并支持 `--json`。
+- **存储**：本地优先的文件系统布局 — 预览和 wiki 产物保持为普通文件和目录。
+- **安全性**：在写入 `wiki/` 之前，人类确认是强制性的。
+- **兼容性**：项目规则存在于 `AGENTS.md` 中的结构化 YAML 中，必须保持与未来 DSL 的前向兼容。
+- **范围**：在下一里程碑正式定义前，先保持 v1.0 的 CLI-first、Git-backed 范围边界不扩张。
 
-| Decision | Rationale | Outcome |
+## 关键决策
+
+| 决策 | 理由 | 结果 |
 |----------|-----------|---------|
-| Use preview directories of standard markdown files | Keeps humans and AI CLIs on the same review artifact without editor lock-in | Phase 2 complete |
-| Generate `manifest.json` alongside preview files | Gives agents a structured change contract without inferring directory state | Phase 2 complete |
-| Require explicit confirm before writing `wiki/` | Protects canonical knowledge quality for a one-person operator | Phase 3 complete |
-| Use Git commits as the rollback boundary | Avoids inventing custom transaction infrastructure in the MVP | Phase 3 complete |
-| Use global defaults plus project overrides | Supports multiple projects without duplicating template maintenance | Phase 1 complete |
-| Standardize `--json` errors through a shared envelope | Keeps headless automation stable without flattening command-specific success payloads | Phase 4 complete |
-| Add explicit orphan preview cleanup as a CLI command | Preserves batch coexistence while giving operators a documented retention workflow | Phase 4 complete |
-| Backfill verification inside the original phase directories | Closes the milestone audit gap without inventing fake feature ownership | Phase 5 complete |
-
-## Evolution
-
-This document evolves at phase transitions and milestone boundaries.
-
-**After each phase transition** (via `/gsd-transition`):
-1. Requirements invalidated? → Move to Out of Scope with reason
-2. Requirements validated? → Move to Validated with phase reference
-3. New requirements emerged? → Add to Active
-4. Decisions to log? → Add to Key Decisions
-5. "What This Is" still accurate? → Update if drifted
-
-**After each milestone** (via `/gsd-complete-milestone`):
-1. Full review of all sections
-2. Core Value check — still the right priority?
-3. Audit Out of Scope — reasons still valid?
-4. Update Context with current state
+| 使用标准 markdown 文件的预览目录 | 让人类和 AI CLI 在同一审查产物上协作，而无需锁定特定编辑器 | v1.0 已验证 |
+| 在预览文件旁边生成 `manifest.json` | 为智能体提供结构化的变更协议，而无需推断目录状态 | v1.0 已验证 |
+| 在写入 `wiki/` 之前需要显式确认 | 保护单人运维人员的规范知识质量 | v1.0 已验证 |
+| 使用 Git 提交作为回滚边界 | 避免在 MVP 中发明自定义事务基础设施 | v1.0 已验证 |
+| 使用全局默认值加项目覆盖 | 支持多个项目而无需重复维护模板 | v1.0 已验证 |
+| 通过共享的信封标准化 `--json` 错误 | 保持无头自动化稳定，而无需扁平化命令特定的成功载荷 | v1.0 已验证 |
+| 将显式的孤儿预览清理作为 CLI 命令添加 | 在保留批次共存的同时，为运维人员提供文档化的保留工作流 | v1.0 已验证 |
+| 在原始阶段目录内回填验证 | 在不虚构功能归属的情况下关闭里程碑审计缺口 | v1.0 已验证 |
 
 ---
-*Last updated: 2026-04-15 after Phase 5 verification backfill and audit closure*
+*最后更新：2026-04-15，于 v1.0 里程碑归档后*
