@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polywiki"
+version = "0.1.0"
+description = "Agent-native local knowledge compiler with markdown preview batches."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "typer>=0.24,<0.25",
+  "pydantic>=2.13,<3",
+  "PyYAML>=6.0,<7",
+  "rich>=15,<16",
+]
+
+[project.scripts]
+polywiki = "polywiki.cli:app"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9,<10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+testpaths = ["tests"]
