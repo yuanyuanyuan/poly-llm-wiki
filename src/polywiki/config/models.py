@@ -15,6 +15,7 @@ class ErrorEnvelope(BaseModel):
     status: Literal["error"] = "error"
     error_code: str
     message: str
+    details: list[dict[str, Any]] | None = None
 
 
 class RuntimeSettings(BaseModel):

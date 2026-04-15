@@ -5,11 +5,9 @@ from typing import Annotated
 
 import typer
 
-from polywiki.commands.ingest import find_project_root
-from polywiki.config.agents_rules import load_agents_file
+from polywiki.commands.common import emit_error, emit_json, load_project_agents, resolve_project_root
 from polywiki.manifest import (
     ManifestCommandError,
-    ManifestErrorEnvelope,
     build_cli_result,
     validate_batch_manifest,
     write_manifest_errors,
@@ -29,18 +27,22 @@ def manifest_command(
         ),
     ] = False,
 ) -> None:
-    project_root = find_project_root(Path.cwd())
     try:
-        agents_file = load_agents_file(project_root / "AGENTS.md")
+        project_root = resolve_project_root()
+        agents_file = load_project_agents(project_root)
         validated_batch = validate_batch_manifest(project_root, batch_id, agents_file)
     except ManifestCommandError as exc:
+        project_root = project_root if "project_root" in locals() else resolve_project_root_or_none()
         maybe_write_manifest_errors(project_root, batch_id, exc)
-        emit_error(exc, json_mode)
+        emit_error(exc, json_mode, default_code="manifest_failed")
+        raise typer.Exit(1) from exc
+    except Exception as exc:
+        emit_error(exc, json_mode, default_code="manifest_failed")
         raise typer.Exit(1) from exc
 
     result = build_cli_result(validated_batch)
     if json_mode:
-        typer.echo(result.model_dump_json())
+        emit_json(result)
         return
 
     typer.echo(f"Manifest {result.status}: {result.manifest_path}")
@@ -49,23 +51,20 @@ def manifest_command(
 
 
 def maybe_write_manifest_errors(
-    project_root: Path,
+    project_root: Path | None,
     batch_id: str,
     error: ManifestCommandError,
 ) -> None:
+    if project_root is None:
+        return
     batch_root = project_root / ".polywiki" / "preview" / batch_id
     if not batch_root.is_dir():
         return
     write_manifest_errors(batch_root / "manifest_errors.json", error)
 
 
-def emit_error(error: ManifestCommandError, json_mode: bool) -> None:
-    envelope = ManifestErrorEnvelope(
-        error_code=error.error_code,
-        message=error.message,
-        details=error.details,
-    )
-    if json_mode:
-        typer.echo(envelope.model_dump_json())
-        return
-    typer.echo(f"Error: {error.message}", err=True)
+def resolve_project_root_or_none() -> Path | None:
+    try:
+        return resolve_project_root()
+    except Exception:
+        return None

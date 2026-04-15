@@ -3,12 +3,13 @@ from typing import Annotated
 
 import typer
 
+from polywiki.commands.common import emit_error, emit_json
 from polywiki.config.agents_rules import (
     ALLOWED_INGEST_TYPES,
     build_agents_file,
 )
 from polywiki.config.loader import load_global_defaults
-from polywiki.config.models import ErrorEnvelope, RuntimeSettings, relative_paths
+from polywiki.config.models import RuntimeSettings, relative_paths
 from polywiki.scaffold import create_project_scaffold
 from polywiki.templates.registry import seed_project_templates
 
@@ -50,18 +51,11 @@ def init_command(
             },
         )
     except Exception as exc:
-        error = ErrorEnvelope(
-            error_code="init_failed",
-            message=str(exc),
-        )
-        if json_mode:
-            typer.echo(error.model_dump_json())
-        else:
-            typer.echo(f"Error: {error.message}", err=True)
+        emit_error(exc, json_mode, default_code="init_failed")
         raise typer.Exit(1) from exc
 
     if json_mode:
-        typer.echo(result.model_dump_json())
+        emit_json(result)
         return
 
     typer.echo(f"Initialized PolyWiki project at {result.project_root}")

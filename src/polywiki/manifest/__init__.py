@@ -1,7 +1,6 @@
 from polywiki.manifest.models import (
     ManifestCliResult,
     ManifestCommandError,
-    ManifestErrorEnvelope,
     ValidatedBatch,
 )
 from polywiki.manifest.service import (
@@ -14,7 +13,6 @@ from polywiki.manifest.service import (
 __all__ = [
     "ManifestCliResult",
     "ManifestCommandError",
-    "ManifestErrorEnvelope",
     "ValidatedBatch",
     "build_cli_result",
     "load_manifest_source",

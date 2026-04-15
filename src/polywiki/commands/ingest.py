@@ -5,10 +5,10 @@ from typing import Annotated
 
 import typer
 
-from polywiki.config.agents_rules import AgentsFile, load_agents_file
-from polywiki.config.models import ErrorEnvelope
+from polywiki.commands.common import emit_error, emit_json, load_project_agents, resolve_project_root
+from polywiki.config.agents_rules import AgentsFile
 from polywiki.ingest.discovery import discover_raw_sources
-from polywiki.ingest.models import EmptyRawError, PreviewBatchResult
+from polywiki.ingest.models import PreviewBatchResult
 from polywiki.ingest.preview import build_page_proposal, compile_preview_batch
 from polywiki.ingest.suggestions import suggest_template
 
@@ -28,27 +28,15 @@ def ingest_command(
 ) -> None:
     try:
         source_target = resolve_input_path(path)
-        project_root = find_project_root(Path.cwd(), source_target)
-        agents_file = load_agents_file(project_root / "AGENTS.md")
+        project_root = resolve_project_root(source_target)
+        agents_file = load_project_agents(project_root)
         result = run_ingest(project_root, source_target, agents_file)
-    except EmptyRawError as exc:
-        emit_error(
-            ErrorEnvelope(error_code=exc.error_code, message=exc.message),
-            json_mode,
-        )
-        raise typer.Exit(1) from exc
     except Exception as exc:
-        emit_error(
-            ErrorEnvelope(
-                error_code=getattr(exc, "error_code", "ingest_failed"),
-                message=getattr(exc, "message", str(exc)),
-            ),
-            json_mode,
-        )
+        emit_error(exc, json_mode, default_code="ingest_failed")
         raise typer.Exit(1) from exc
 
     if json_mode:
-        typer.echo(result.model_dump_json())
+        emit_json(result)
         return
 
     typer.echo(f"Preview batch {result.batch_id} ready.")
@@ -81,32 +69,3 @@ def resolve_input_path(raw_path: str) -> Path:
     if not path.is_absolute():
         path = (Path.cwd() / path).resolve()
     return path
-
-
-def find_project_root(start: Path, source_target: Path | None = None) -> Path:
-    search_roots = [start.resolve()]
-    if source_target is not None:
-        search_roots.append(source_target.resolve())
-
-    for root in search_roots:
-        for candidate in (root, *root.parents):
-            if is_project_root(candidate):
-                return candidate
-    raise FileNotFoundError(
-        "Could not find a PolyWiki project root containing AGENTS.md and .polywiki/preview."
-    )
-
-
-def is_project_root(path: Path) -> bool:
-    return (
-        (path / "AGENTS.md").is_file()
-        and (path / ".polywiki" / "preview").is_dir()
-        and (path / "wiki").is_dir()
-    )
-
-
-def emit_error(error: ErrorEnvelope, json_mode: bool) -> None:
-    if json_mode:
-        typer.echo(error.model_dump_json())
-        return
-    typer.echo(f"Error: {error.message}", err=True)

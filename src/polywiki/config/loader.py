@@ -2,7 +2,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pydantic import ValidationError
 
+from polywiki.config.agents_rules import AgentsRuleValidationError
 from polywiki.config.models import RuntimeSettings
 
 
@@ -46,10 +48,28 @@ def _load_first_rules_file(root: Path) -> RuntimeSettings:
 
 
 def _load_rules_file(path: Path) -> RuntimeSettings:
-    content = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    try:
+        content = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        raise AgentsRuleValidationError(
+            error_code="yaml_parse_error",
+            message=f"Failed to parse YAML in {path}",
+            details=[{"error": str(exc)}],
+        ) from exc
     if not isinstance(content, dict):
-        raise ValueError(f"Rules file must contain a mapping: {path}")
-    return RuntimeSettings.model_validate(_strip_null_values(content))
+        raise AgentsRuleValidationError(
+            error_code="yaml_parse_error",
+            message=f"Rules file must contain a top-level mapping: {path}",
+            details=[{"value_type": type(content).__name__}],
+        )
+    try:
+        return RuntimeSettings.model_validate(_strip_null_values(content))
+    except ValidationError as exc:
+        raise AgentsRuleValidationError(
+            error_code="yaml_parse_error",
+            message=f"Invalid rules file schema in {path}",
+            details=exc.errors(),
+        ) from exc
 
 
 def _strip_null_values(data: dict[str, Any]) -> dict[str, Any]:

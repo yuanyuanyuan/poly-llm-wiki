@@ -6,9 +6,8 @@ from typing import Annotated
 import typer
 
 from polywiki.apply import build_diff_report, render_diff_text
-from polywiki.commands.ingest import find_project_root
-from polywiki.config.agents_rules import load_agents_file
-from polywiki.manifest import ManifestCommandError, ManifestErrorEnvelope, validate_batch_manifest
+from polywiki.commands.common import emit_error, emit_json, load_project_agents, resolve_project_root
+from polywiki.manifest import validate_batch_manifest
 
 
 def diff_command(
@@ -24,25 +23,17 @@ def diff_command(
         ),
     ] = False,
 ) -> None:
-    project_root = find_project_root(Path.cwd())
     try:
-        agents_file = load_agents_file(project_root / "AGENTS.md")
+        project_root = resolve_project_root()
+        agents_file = load_project_agents(project_root)
         validated_batch = validate_batch_manifest(project_root, batch_id, agents_file)
         report = build_diff_report(validated_batch, project_root)
-    except ManifestCommandError as exc:
-        envelope = ManifestErrorEnvelope(
-            error_code=exc.error_code,
-            message=exc.message,
-            details=exc.details,
-        )
-        if json_mode:
-            typer.echo(envelope.model_dump_json())
-        else:
-            typer.echo(f"Error: {exc.message}", err=True)
+    except Exception as exc:
+        emit_error(exc, json_mode, default_code="diff_failed")
         raise typer.Exit(1) from exc
 
     if json_mode:
-        typer.echo(report.model_dump_json())
+        emit_json(report)
         return
 
     typer.echo(render_diff_text(report), nl=False)

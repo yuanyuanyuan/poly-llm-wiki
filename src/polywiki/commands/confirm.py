@@ -5,10 +5,8 @@ from typing import Annotated
 
 import typer
 
-from polywiki.apply.service import ApplyCommandError, confirm_batch
-from polywiki.commands.ingest import find_project_root
-from polywiki.config.agents_rules import load_agents_file
-from polywiki.config.models import ErrorEnvelope
+from polywiki.apply.service import confirm_batch
+from polywiki.commands.common import emit_error, emit_json, load_project_agents, resolve_project_root
 
 
 def confirm_command(
@@ -24,20 +22,16 @@ def confirm_command(
         ),
     ] = False,
 ) -> None:
-    project_root = find_project_root(Path.cwd())
     try:
-        agents_file = load_agents_file(project_root / "AGENTS.md")
+        project_root = resolve_project_root()
+        agents_file = load_project_agents(project_root)
         result = confirm_batch(project_root, batch_id, agents_file)
-    except ApplyCommandError as exc:
-        error = ErrorEnvelope(error_code=exc.error_code, message=exc.message)
-        if json_mode:
-            typer.echo(error.model_dump_json())
-        else:
-            typer.echo(f"Error: {error.message}", err=True)
+    except Exception as exc:
+        emit_error(exc, json_mode, default_code="confirm_failed")
         raise typer.Exit(1) from exc
 
     if json_mode:
-        typer.echo(result.model_dump_json())
+        emit_json(result)
         return
 
     typer.echo(f"Applied batch {result.batch_id} in commit {result.commit_hash}")

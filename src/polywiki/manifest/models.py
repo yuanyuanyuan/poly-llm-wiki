@@ -5,6 +5,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from polywiki.config.models import ErrorEnvelope
 from polywiki.ingest.manifest import PreviewManifest
 from polywiki.ingest.models import IngestWarning
 
@@ -42,16 +43,6 @@ class ManifestCliResult(BaseModel):
     status: Literal["manifest_ready", "manifest_ready_with_warnings"]
     manifest_path: str
     warnings: list[IngestWarning] = Field(default_factory=list)
-
-
-class ManifestErrorEnvelope(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    status: Literal["error"] = "error"
-    error_code: str
-    message: str
-    details: list[dict[str, Any]] = Field(default_factory=list)
-
 
 def display_path(project_root: Path, path: Path) -> str:
     try:

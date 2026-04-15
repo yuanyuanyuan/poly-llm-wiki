@@ -20,10 +20,16 @@ from polywiki.manifest import ManifestCommandError, validate_batch_manifest
 
 
 class ApplyCommandError(ValueError):
-    def __init__(self, error_code: str, message: str) -> None:
+    def __init__(
+        self,
+        error_code: str,
+        message: str,
+        details: list[dict[str, str]] | None = None,
+    ) -> None:
         super().__init__(message)
         self.error_code = error_code
         self.message = message
+        self.details = details or None
 
 
 class ConfirmResult(BaseModel):
@@ -58,7 +64,7 @@ def confirm_batch(
     try:
         validated_batch = validate_batch_manifest(project_root, batch_id, agents_file)
     except ManifestCommandError as exc:
-        raise ApplyCommandError(exc.error_code, exc.message) from exc
+        raise ApplyCommandError(exc.error_code, exc.message, exc.details) from exc
 
     wiki_root = project_root / "wiki"
     backup_root = snapshot_wiki(wiki_root)

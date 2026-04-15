@@ -5,9 +5,8 @@ from typing import Annotated
 
 import typer
 
-from polywiki.apply.service import ApplyCommandError, abort_batch
-from polywiki.commands.ingest import find_project_root
-from polywiki.config.models import ErrorEnvelope
+from polywiki.apply.service import abort_batch
+from polywiki.commands.common import emit_error, emit_json, resolve_project_root
 
 
 def abort_command(
@@ -23,19 +22,15 @@ def abort_command(
         ),
     ] = False,
 ) -> None:
-    project_root = find_project_root(Path.cwd())
     try:
+        project_root = resolve_project_root()
         result = abort_batch(project_root, batch_id)
-    except ApplyCommandError as exc:
-        error = ErrorEnvelope(error_code=exc.error_code, message=exc.message)
-        if json_mode:
-            typer.echo(error.model_dump_json())
-        else:
-            typer.echo(f"Error: {error.message}", err=True)
+    except Exception as exc:
+        emit_error(exc, json_mode, default_code="abort_failed")
         raise typer.Exit(1) from exc
 
     if json_mode:
-        typer.echo(result.model_dump_json())
+        emit_json(result)
         return
 
     typer.echo(f"Aborted batch {result.batch_id}")

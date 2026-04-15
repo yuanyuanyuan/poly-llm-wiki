@@ -8,10 +8,10 @@ from uuid import UUID
 from polywiki.config.agents_rules import AgentsFile
 from polywiki.ingest.manifest import MANIFEST_VERSION, ManifestChange, PreviewManifest
 from polywiki.ingest.models import IngestWarning
+from polywiki.config.models import ErrorEnvelope
 from polywiki.manifest.models import (
     ManifestCliResult,
     ManifestCommandError,
-    ManifestErrorEnvelope,
     ValidatedBatch,
     display_path,
 )
@@ -277,7 +277,7 @@ def write_manifest(path: Path, manifest: PreviewManifest) -> None:
 
 
 def write_manifest_errors(path: Path, error: ManifestCommandError) -> None:
-    payload = ManifestErrorEnvelope(
+    payload = ErrorEnvelope(
         error_code=error.error_code,
         message=error.message,
         details=error.details,
