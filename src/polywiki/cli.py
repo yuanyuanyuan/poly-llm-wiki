@@ -1,0 +1,18 @@
+import typer
+
+from polywiki.commands.init import init_command
+
+
+app = typer.Typer(
+    name="polywiki",
+    help="PolyWiki CLI — compile raw notes into reviewable wiki previews.",
+    no_args_is_help=True,
+)
+
+
+@app.callback()
+def main() -> None:
+    """PolyWiki CLI — compile raw notes into reviewable wiki previews."""
+
+
+app.command(name="init")(init_command)
