@@ -33,18 +33,18 @@
 - [x] **CONF-03**: `polywiki confirm <batch-id>` copies preview content into `wiki/`, regenerates or merges `wiki/index.md`, stages changes, and creates a `[polywiki]` Git commit on success.
 - [x] **CONF-04**: If copy succeeds but commit fails, the system auto-runs rollback logic that restores `wiki/` to a clean state before returning an error.
 - [x] **CONF-05**: Operator can run `polywiki abort <batch-id>` to discard a preview and restore `wiki/` when needed.
-- [ ] **CONF-06**: Multiple preview batches can coexist, and operators can later clean orphaned previews older than the documented policy threshold.
+- [x] **CONF-06**: Multiple preview batches can coexist, and operators can later clean orphaned previews older than the documented policy threshold.
 
 ### Rules & Output
 
 - [x] **RULE-01**: Project rules live in a structured `AGENTS.md` YAML file that matches the frozen MVP schema.
 - [x] **RULE-02**: Template validation checks required H2 sections defined by the chosen template key.
-- [ ] **RULE-03**: All primary commands (`init`, `ingest`, `manifest`, `diff`, `confirm`, `abort`) support stable `--json` success and error envelopes.
+- [x] **RULE-03**: All primary commands (`init`, `ingest`, `manifest`, `diff`, `confirm`, `abort`) support stable `--json` success and error envelopes.
 
 ### Quality & Distribution
 
-- [ ] **QUAL-01**: The test suite covers manifest validation, template matching, init wizard output, confirm/abort recovery, and concurrent batch behavior.
-- [ ] **QUAL-02**: The repo ships source-based install docs and a scripted demo for terminal-first onboarding.
+- [x] **QUAL-01**: The test suite covers manifest validation, template matching, init wizard output, confirm/abort recovery, and concurrent batch behavior.
+- [x] **QUAL-02**: The repo ships source-based install docs and a scripted demo for terminal-first onboarding.
 
 ## v2 Requirements
 
@@ -88,12 +88,12 @@
 | CONF-03 | Phase 3 | Complete |
 | CONF-04 | Phase 3 | Complete |
 | CONF-05 | Phase 3 | Complete |
-| CONF-06 | Phase 4 | Pending |
+| CONF-06 | Phase 4 | Complete |
 | RULE-01 | Phase 1 | Complete |
 | RULE-02 | Phase 3 | Complete |
-| RULE-03 | Phase 4 | Pending |
-| QUAL-01 | Phase 4 | Pending |
-| QUAL-02 | Phase 4 | Pending |
+| RULE-03 | Phase 4 | Complete |
+| QUAL-01 | Phase 4 | Complete |
+| QUAL-02 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 23 total
@@ -102,4 +102,4 @@
 
 ---
 *Requirements defined: 2026-04-15*
-*Last updated: 2026-04-15 after Phase 3 completion*
+*Last updated: 2026-04-15 after Phase 4 completion*

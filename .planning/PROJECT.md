@@ -12,14 +12,15 @@ An agent can compile notes into a plain-markdown preview that a human can inspec
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Operators can initialize projects with global defaults plus per-project overrides. *(validated in Phase 1)*
+- [x] Operators can compile supported raw files into immutable preview batches with structured manifests. *(validated in Phase 2)*
+- [x] Humans and AI CLIs can inspect, edit, diff, confirm, or abort preview batches safely. *(validated in Phase 3)*
+- [x] Every confirmed change remains reversible through Git-backed safety and rollback behavior. *(validated in Phase 3)*
+- [x] Operators can rely on stable JSON contracts, cleanup old preview batches, and follow source-install/demo docs. *(validated in Phase 4)*
 
 ### Active
 
-- [ ] Operators can initialize projects with global defaults plus per-project overrides.
-- [ ] Operators can compile supported raw files into a preview batch plus structured manifest.
-- [ ] Humans and AI CLIs can inspect, edit, diff, confirm, or abort batches safely.
-- [ ] Every confirmed change remains reversible through Git-backed safety and rollback behavior.
+- [ ] Prepare the completed v1.0 workflow for milestone audit, verification handoff, or shipping.
 
 ### Out of Scope
 
@@ -35,7 +36,7 @@ An agent can compile notes into a plain-markdown preview that a human can inspec
 - Existing wiki-style note tools do not fit well across WSL, Windows, SSH, and AI CLI workflows, so the core product must not depend on any specific editor.
 - Preview batches must be ordinary markdown directories so humans, VS Code, Neovim, Obsidian, Claude Code, and Codex can all operate on the same artifact.
 - Safety is part of the product promise: blocking confirmation, dirty-worktree checks, rollback, and Git commit history are not optional niceties.
-- The design doc already freezes the MVP contract for `AGENTS.md`, `manifest.json`, `polywiki manifest`, `diff`, `confirm`, and `abort`.
+- The design doc already freezes the MVP contract for `AGENTS.md`, `manifest.json`, `polywiki manifest`, `diff`, `confirm`, `abort`, `--json` output expectations, and source-install onboarding.
 
 ## Constraints
 
@@ -49,11 +50,13 @@ An agent can compile notes into a plain-markdown preview that a human can inspec
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use preview directories of standard markdown files | Keeps humans and AI CLIs on the same review artifact without editor lock-in | — Pending |
-| Generate `manifest.json` alongside preview files | Gives agents a structured change contract without inferring directory state | — Pending |
-| Require explicit confirm before writing `wiki/` | Protects canonical knowledge quality for a one-person operator | — Pending |
-| Use Git commits as the rollback boundary | Avoids inventing custom transaction infrastructure in the MVP | — Pending |
-| Use global defaults plus project overrides | Supports multiple projects without duplicating template maintenance | — Pending |
+| Use preview directories of standard markdown files | Keeps humans and AI CLIs on the same review artifact without editor lock-in | Phase 2 complete |
+| Generate `manifest.json` alongside preview files | Gives agents a structured change contract without inferring directory state | Phase 2 complete |
+| Require explicit confirm before writing `wiki/` | Protects canonical knowledge quality for a one-person operator | Phase 3 complete |
+| Use Git commits as the rollback boundary | Avoids inventing custom transaction infrastructure in the MVP | Phase 3 complete |
+| Use global defaults plus project overrides | Supports multiple projects without duplicating template maintenance | Phase 1 complete |
+| Standardize `--json` errors through a shared envelope | Keeps headless automation stable without flattening command-specific success payloads | Phase 4 complete |
+| Add explicit orphan preview cleanup as a CLI command | Preserves batch coexistence while giving operators a documented retention workflow | Phase 4 complete |
 
 ## Evolution
 
@@ -73,4 +76,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-15 after initialization*
+*Last updated: 2026-04-15 after Phase 4 completion*

@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation & Rule System** - Scaffold the CLI, frozen schemas, and project/global config loading. (completed 2026-04-15)
 - [x] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output. (completed 2026-04-15)
 - [x] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`. (completed 2026-04-15)
-- [ ] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts.
+- [x] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts. (completed 2026-04-15)
 
 ## Phase Details
 
@@ -81,12 +81,12 @@ Plans:
   1. Every primary command emits stable success and error envelopes in `--json` mode.
   2. Tests cover manifest validation, confirm/abort recovery, and concurrent preview behavior.
   3. A new user can source-install the repo and follow a terminal-first demo from raw notes to confirmed wiki changes.
-**Plans**: 3 plans
+**Plans**: 3/3 plans complete
 
 Plans:
-- [ ] 04-01: Standardize shared JSON responses and error codes across commands
-- [ ] 04-02: Add unit and integration coverage for happy paths and recovery paths
-- [ ] 04-03: Write install docs, demo script, and orphan-preview cleanup tooling
+- [x] 04-01: Standardize shared JSON responses and error codes across commands
+- [x] 04-02: Add unit and integration coverage for happy paths and recovery paths
+- [x] 04-03: Write install docs, demo script, and orphan-preview cleanup tooling
 
 ## Progress
 
@@ -98,4 +98,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Rule System | 3/3 | Complete | 2026-04-15 |
 | 2. Ingest Preview Compilation | 3/3 | Complete | 2026-04-15 |
 | 3. Validation, Diff, and Safe Apply | 4/4 | Complete | 2026-04-15 |
-| 4. Hardening, JSON Contracts, and Demo | 0/3 | Not started | - |
+| 4. Hardening, JSON Contracts, and Demo | 3/3 | Complete | 2026-04-15 |
