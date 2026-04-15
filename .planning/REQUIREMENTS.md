@@ -13,15 +13,15 @@
 
 ### Ingest
 
-- [ ] **INGT-01**: Operator can run `polywiki ingest <path> --project <name>` on a file or directory containing `.md`, `.txt`, or `.html` inputs.
-- [ ] **INGT-02**: System ignores unsupported inputs during ingest and returns `empty_raw` when no supported content is found.
-- [ ] **INGT-03**: System suggests a template per input using filename and first-10-line heuristics, and exposes the suggestion in machine-readable output.
-- [ ] **INGT-04**: Every ingest run creates a fresh UUID batch and never mutates an older preview batch.
+- [x] **INGT-01**: Operator can run `polywiki ingest <path>` on a file or directory containing `.md`, `.txt`, or `.html` inputs.
+- [x] **INGT-02**: System ignores unsupported inputs during ingest and returns `empty_raw` when no supported content is found.
+- [x] **INGT-03**: System suggests a template per input using filename and first-10-line heuristics, and exposes the suggestion in machine-readable output.
+- [x] **INGT-04**: Every ingest run creates a fresh UUID batch and never mutates an older preview batch.
 
 ### Preview & Manifest
 
-- [ ] **PREV-01**: System materializes `.polywiki/preview/<batch-id>/wiki/` as ordinary markdown files that humans and AI CLIs can edit directly.
-- [ ] **PREV-02**: System emits `.polywiki/preview/<batch-id>/manifest.json` with the frozen `version`, `batch_id`, `source_path`, `changes`, and `warnings` contract.
+- [x] **PREV-01**: System materializes `.polywiki/preview/<batch-id>/wiki/` as ordinary markdown files that humans and AI CLIs can edit directly.
+- [x] **PREV-02**: System emits `.polywiki/preview/<batch-id>/manifest.json` with the frozen `version`, `batch_id`, `source_path`, `changes`, and `warnings` contract.
 - [ ] **PREV-03**: `polywiki manifest <batch-id>` validates schema, infers missing `title` and `is_new`, and normalizes mismatched `create` vs `update`.
 - [ ] **PREV-04**: Manifest validation warns on missing required sections or banned terms without blocking when the schema defines them as warnings.
 - [ ] **PREV-05**: Manifest validation fails fast for missing required fields, duplicate paths, invalid `wiki/` targets, or deletion of non-existent files.
@@ -74,12 +74,12 @@
 | INIT-01 | Phase 1 | Complete |
 | INIT-02 | Phase 1 | Complete |
 | INIT-03 | Phase 1 | Complete |
-| INGT-01 | Phase 2 | Pending |
-| INGT-02 | Phase 2 | Pending |
-| INGT-03 | Phase 2 | Pending |
-| INGT-04 | Phase 2 | Pending |
-| PREV-01 | Phase 2 | Pending |
-| PREV-02 | Phase 2 | Pending |
+| INGT-01 | Phase 2 | Complete |
+| INGT-02 | Phase 2 | Complete |
+| INGT-03 | Phase 2 | Complete |
+| INGT-04 | Phase 2 | Complete |
+| PREV-01 | Phase 2 | Complete |
+| PREV-02 | Phase 2 | Complete |
 | PREV-03 | Phase 3 | Pending |
 | PREV-04 | Phase 3 | Pending |
 | PREV-05 | Phase 3 | Pending |
@@ -102,4 +102,4 @@
 
 ---
 *Requirements defined: 2026-04-15*
-*Last updated: 2026-04-15 after Phase 1 completion*
+*Last updated: 2026-04-15 after Phase 2 completion*

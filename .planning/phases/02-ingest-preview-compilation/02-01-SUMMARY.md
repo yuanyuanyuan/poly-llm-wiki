@@ -23,7 +23,7 @@ key-decisions:
 patterns-established:
   - "Discovery returns normalized `RawSource` records with preview text and leading lines for downstream compilation."
   - "Template suggestions carry both the filename-based `suggested_template` and the boosted `primary_suggestion` for later manifest/report consumers."
-requirements-completed: []
+requirements-completed: [INGT-02, INGT-03]
 duration: 2 min
 completed: 2026-04-15T12:08:13Z
 ---

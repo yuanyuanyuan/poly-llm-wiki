@@ -13,7 +13,7 @@ PolyWiki reaches v1.0 by first locking down project rules and scaffolding, then 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Rule System** - Scaffold the CLI, frozen schemas, and project/global config loading. (completed 2026-04-15)
-- [ ] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output.
+- [x] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output. (completed 2026-04-15)
 - [ ] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`.
 - [ ] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts.
 
@@ -46,12 +46,12 @@ Plans:
   1. Operator can ingest a file or directory of supported raw inputs and receive a new batch ID.
   2. Preview batches contain ordinary markdown files plus a machine-readable manifest contract.
   3. Template suggestions appear in human output and `--json` output for downstream agents.
-**Plans**: 3 plans
+**Plans**: 3/3 plans complete
 
 Plans:
 - [x] 02-01: Implement raw discovery and heuristic template suggestion
-- [ ] 02-02: Build preview batch writing and manifest assembly
-- [ ] 02-03: Add ingest command output contracts and immutable batch bookkeeping
+- [x] 02-02: Build preview batch writing and manifest assembly
+- [x] 02-03: Add ingest command output contracts and immutable batch bookkeeping
 
 ### Phase 3: Validation, Diff, and Safe Apply
 **Goal**: Validate manifest contracts, show review diffs, and apply approved preview content into `wiki/` with rollback-safe Git behavior.
@@ -96,6 +96,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Rule System | 3/3 | Complete | 2026-04-15 |
-| 2. Ingest Preview Compilation | 0/3 | Not started | - |
+| 2. Ingest Preview Compilation | 3/3 | Complete | 2026-04-15 |
 | 3. Validation, Diff, and Safe Apply | 0/4 | Not started | - |
 | 4. Hardening, JSON Contracts, and Demo | 0/3 | Not started | - |
