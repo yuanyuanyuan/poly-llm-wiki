@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Rule System** - Scaffold the CLI, frozen schemas, and project/global config loading. (completed 2026-04-15)
 - [x] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output. (completed 2026-04-15)
-- [ ] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`.
+- [x] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`. (completed 2026-04-15)
 - [ ] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts.
 
 ## Phase Details
@@ -63,13 +63,13 @@ Plans:
   1. Invalid manifests fail with explicit errors while warning-only issues remain actionable.
   2. Operator can inspect preview-versus-wiki diffs and confirm only when the repo state is safe.
   3. Confirm updates `wiki/`, maintains `index.md`, and restores a clean state when commit paths fail.
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 
 Plans:
 - [x] 03-01: Implement manifest validation and normalization pipeline
 - [x] 03-02: Build diff rendering plus `index.md` merge/regeneration rules
 - [x] 03-03: Implement confirm flow with dirty-worktree guard and Git commit integration
-- [ ] 03-04: Implement abort and rollback flows, including failure cleanup
+- [x] 03-04: Implement abort and rollback flows, including failure cleanup
 
 ### Phase 4: Hardening, JSON Contracts, and Demo
 **Goal**: Standardize automation contracts, cover edge cases with tests, and document install/demo flows for daily use.
@@ -97,5 +97,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Rule System | 3/3 | Complete | 2026-04-15 |
 | 2. Ingest Preview Compilation | 3/3 | Complete | 2026-04-15 |
-| 3. Validation, Diff, and Safe Apply | 0/4 | Not started | - |
+| 3. Validation, Diff, and Safe Apply | 4/4 | Complete | 2026-04-15 |
 | 4. Hardening, JSON Contracts, and Demo | 0/3 | Not started | - |
