@@ -20,7 +20,7 @@ An agent can compile notes into a plain-markdown preview that a human can inspec
 
 ### Active
 
-- [ ] Prepare the completed v1.0 workflow for milestone audit, verification handoff, or shipping.
+- [ ] Backfill missing phase `VERIFICATION.md` artifacts for Phases 1-4 and re-run the milestone audit.
 
 ### Out of Scope
 
@@ -76,4 +76,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-15 after Phase 4 completion*
+*Last updated: 2026-04-15 after Phase 5 gap-closure planning*

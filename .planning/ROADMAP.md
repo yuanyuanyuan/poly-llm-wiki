@@ -16,6 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output. (completed 2026-04-15)
 - [x] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`. (completed 2026-04-15)
 - [x] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts. (completed 2026-04-15)
+- [ ] **Phase 5: Verification Backfill & Audit Closure** - Backfill missing phase verification artifacts and re-run the milestone audit.
 
 ## Phase Details
 
@@ -88,10 +89,26 @@ Plans:
 - [x] 04-02: Add unit and integration coverage for happy paths and recovery paths
 - [x] 04-03: Write install docs, demo script, and orphan-preview cleanup tooling
 
+### Phase 5: Verification Backfill & Audit Closure
+**Goal**: Create the missing `VERIFICATION.md` artifacts for completed phases and close the milestone audit blocker without changing shipped v1.0 behavior.
+**Depends on**: Phase 4
+**Requirements**: Audit closure for Phase 1-4 verification evidence
+**UI hint**: no
+**Canonical refs**: `.planning/v1.0-MILESTONE-AUDIT.md`, `.planning/REQUIREMENTS.md`, `.planning/phases/*/*-SUMMARY.md`, `/home/stark/.gstack/projects/projects/root-auto-optimize-20260414-1040-design-20260415-123234.zh.md`
+**Gap Closure**: Closes gaps from audit
+**Success Criteria** (what must be TRUE):
+  1. Phase directories `01` through `04` each contain a formal `*-VERIFICATION.md` artifact with requirement coverage and evidence.
+  2. Existing automated and demo evidence are captured into the verification reports instead of re-implementing shipped behavior.
+  3. Re-running `/gsd-audit-milestone` no longer reports missing phase verification artifacts as blockers.
+**Plans**: 1 plan
+
+Plans:
+- [ ] 05-01: Backfill phase verification reports for Phases 1-4 and re-audit the milestone
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -99,3 +116,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Ingest Preview Compilation | 3/3 | Complete | 2026-04-15 |
 | 3. Validation, Diff, and Safe Apply | 4/4 | Complete | 2026-04-15 |
 | 4. Hardening, JSON Contracts, and Demo | 3/3 | Complete | 2026-04-15 |
+| 5. Verification Backfill & Audit Closure | 0/1 | Not started | - |

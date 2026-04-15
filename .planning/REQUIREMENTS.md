@@ -95,6 +95,8 @@
 | QUAL-01 | Phase 4 | Complete |
 | QUAL-02 | Phase 4 | Complete |
 
+**Audit follow-up:** Phase 5 closes the milestone audit blocker by backfilling missing `VERIFICATION.md` evidence for Phases 1-4. The traceability rows above remain mapped to their original implementation phases because the gap is missing verification artifacts, not missing functionality.
+
 **Coverage:**
 - v1 requirements: 23 total
 - Mapped to phases: 23
@@ -102,4 +104,4 @@
 
 ---
 *Requirements defined: 2026-04-15*
-*Last updated: 2026-04-15 after Phase 4 completion*
+*Last updated: 2026-04-15 after adding Phase 5 audit gap closure*
