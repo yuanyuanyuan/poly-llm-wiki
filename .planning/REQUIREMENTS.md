@@ -28,7 +28,7 @@
 
 ### Review & Apply
 
-- [ ] **CONF-01**: Operator can run `polywiki diff <batch-id>` to inspect preview-versus-wiki deltas in text or `--json`.
+- [x] **CONF-01**: Operator can run `polywiki diff <batch-id>` to inspect preview-versus-wiki deltas in text or `--json`.
 - [ ] **CONF-02**: `polywiki confirm <batch-id>` refuses to run when `wiki/` has uncommitted Git changes.
 - [ ] **CONF-03**: `polywiki confirm <batch-id>` copies preview content into `wiki/`, regenerates or merges `wiki/index.md`, stages changes, and creates a `[polywiki]` Git commit on success.
 - [ ] **CONF-04**: If copy succeeds but commit fails, the system auto-runs rollback logic that restores `wiki/` to a clean state before returning an error.
@@ -83,7 +83,7 @@
 | PREV-03 | Phase 3 | Complete |
 | PREV-04 | Phase 3 | Complete |
 | PREV-05 | Phase 3 | Complete |
-| CONF-01 | Phase 3 | Pending |
+| CONF-01 | Phase 3 | Complete |
 | CONF-02 | Phase 3 | Pending |
 | CONF-03 | Phase 3 | Pending |
 | CONF-04 | Phase 3 | Pending |
