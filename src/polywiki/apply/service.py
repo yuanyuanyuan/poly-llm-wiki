@@ -35,6 +35,15 @@ class ConfirmResult(BaseModel):
     files_written: int
 
 
+class AbortResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    batch_id: str
+    status: Literal["aborted"] = "aborted"
+    preview_deleted: bool
+    wiki_restored: bool
+
+
 def confirm_batch(
     project_root: Path,
     batch_id: str,
@@ -149,3 +158,23 @@ def restore_wiki_from_backup(wiki_root: Path, backup_root: Path) -> None:
         else:
             target_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target_path)
+
+
+def abort_batch(project_root: Path, batch_id: str) -> AbortResult:
+    batch_root = project_root / ".polywiki" / "preview" / batch_id
+    if not batch_root.is_dir():
+        raise ApplyCommandError(
+            "preview_not_found",
+            f"Preview batch not found: {batch_id}",
+        )
+
+    if wiki_is_dirty(project_root):
+        unstage_wiki(project_root)
+        restore_wiki_to_head(project_root)
+
+    shutil.rmtree(batch_root)
+    return AbortResult(
+        batch_id=batch_id,
+        preview_deleted=True,
+        wiki_restored=True,
+    )
