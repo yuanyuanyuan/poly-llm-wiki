@@ -2,6 +2,7 @@ import typer
 
 from polywiki.commands.ingest import ingest_command
 from polywiki.commands.init import init_command
+from polywiki.commands.manifest import manifest_command
 
 
 app = typer.Typer(
@@ -18,3 +19,4 @@ def main() -> None:
 
 app.command(name="init")(init_command)
 app.command(name="ingest")(ingest_command)
+app.command(name="manifest")(manifest_command)
