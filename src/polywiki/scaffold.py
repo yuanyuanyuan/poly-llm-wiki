@@ -1,7 +1,6 @@
 from pathlib import Path
 
-import yaml
-
+from polywiki.config.agents_rules import AgentsFile, build_agents_file, render_agents_file
 from polywiki.config.models import RuntimeSettings, ScaffoldResult, relative_paths
 
 
@@ -17,6 +16,7 @@ def create_project_scaffold(
     project_root: Path,
     project_name: str,
     settings: RuntimeSettings | None = None,
+    agents_file: AgentsFile | None = None,
 ) -> ScaffoldResult:
     project_root = project_root.resolve()
     settings = settings or RuntimeSettings()
@@ -32,8 +32,9 @@ def create_project_scaffold(
 
     agents_path = project_root / "AGENTS.md"
     if not agents_path.exists():
+        resolved_agents_file = agents_file or build_agents_file(project_name, settings)
         agents_path.write_text(
-            _starter_agents_yaml(project_name, settings),
+            render_agents_file(resolved_agents_file),
             encoding="utf-8",
         )
         created.append(agents_path)
@@ -42,23 +43,3 @@ def create_project_scaffold(
         project_root=str(project_root),
         created_paths=relative_paths(project_root, created),
     )
-
-
-def _starter_agents_yaml(project_name: str, settings: RuntimeSettings) -> str:
-    data = {
-        "version": settings.version or "0.1",
-        "project": settings.project
-        or {
-            "name": project_name,
-            "domain": "other",
-            "ingest_types": ["meeting", "decision", "note"],
-        },
-        "link_style": settings.link_style or "wikilink",
-        "owner_inference": settings.owner_inference or False,
-        "auto_summary": settings.auto_summary or False,
-        "actions_file": settings.actions_file or False,
-        "templates": settings.templates or {},
-        "constraints": settings.constraints or {"banned_terms": []},
-    }
-    data["project"]["name"] = project_name
-    return yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
