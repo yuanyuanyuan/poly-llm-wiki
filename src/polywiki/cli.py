@@ -1,5 +1,6 @@
 import typer
 
+from polywiki.commands.confirm import confirm_command
 from polywiki.commands.diff import diff_command
 from polywiki.commands.ingest import ingest_command
 from polywiki.commands.init import init_command
@@ -22,3 +23,4 @@ app.command(name="init")(init_command)
 app.command(name="ingest")(ingest_command)
 app.command(name="manifest")(manifest_command)
 app.command(name="diff")(diff_command)
+app.command(name="confirm")(confirm_command)
