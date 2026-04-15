@@ -68,7 +68,7 @@ Plans:
 Plans:
 - [x] 03-01: Implement manifest validation and normalization pipeline
 - [x] 03-02: Build diff rendering plus `index.md` merge/regeneration rules
-- [ ] 03-03: Implement confirm flow with dirty-worktree guard and Git commit integration
+- [x] 03-03: Implement confirm flow with dirty-worktree guard and Git commit integration
 - [ ] 03-04: Implement abort and rollback flows, including failure cleanup
 
 ### Phase 4: Hardening, JSON Contracts, and Demo

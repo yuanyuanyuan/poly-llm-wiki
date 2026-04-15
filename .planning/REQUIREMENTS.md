@@ -29,9 +29,9 @@
 ### Review & Apply
 
 - [x] **CONF-01**: Operator can run `polywiki diff <batch-id>` to inspect preview-versus-wiki deltas in text or `--json`.
-- [ ] **CONF-02**: `polywiki confirm <batch-id>` refuses to run when `wiki/` has uncommitted Git changes.
-- [ ] **CONF-03**: `polywiki confirm <batch-id>` copies preview content into `wiki/`, regenerates or merges `wiki/index.md`, stages changes, and creates a `[polywiki]` Git commit on success.
-- [ ] **CONF-04**: If copy succeeds but commit fails, the system auto-runs rollback logic that restores `wiki/` to a clean state before returning an error.
+- [x] **CONF-02**: `polywiki confirm <batch-id>` refuses to run when `wiki/` has uncommitted Git changes.
+- [x] **CONF-03**: `polywiki confirm <batch-id>` copies preview content into `wiki/`, regenerates or merges `wiki/index.md`, stages changes, and creates a `[polywiki]` Git commit on success.
+- [x] **CONF-04**: If copy succeeds but commit fails, the system auto-runs rollback logic that restores `wiki/` to a clean state before returning an error.
 - [ ] **CONF-05**: Operator can run `polywiki abort <batch-id>` to discard a preview and restore `wiki/` when needed.
 - [ ] **CONF-06**: Multiple preview batches can coexist, and operators can later clean orphaned previews older than the documented policy threshold.
 
@@ -84,9 +84,9 @@
 | PREV-04 | Phase 3 | Complete |
 | PREV-05 | Phase 3 | Complete |
 | CONF-01 | Phase 3 | Complete |
-| CONF-02 | Phase 3 | Pending |
-| CONF-03 | Phase 3 | Pending |
-| CONF-04 | Phase 3 | Pending |
+| CONF-02 | Phase 3 | Complete |
+| CONF-03 | Phase 3 | Complete |
+| CONF-04 | Phase 3 | Complete |
 | CONF-05 | Phase 3 | Pending |
 | CONF-06 | Phase 4 | Pending |
 | RULE-01 | Phase 1 | Complete |
