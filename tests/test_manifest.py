@@ -160,3 +160,47 @@ def test_manifest_cli_reports_template_missing(tmp_path) -> None:
     assert result.returncode == 1
     payload = json.loads(result.stdout)
     assert payload["error_code"] == "template_missing"
+
+
+def test_manifest_cli_falls_back_to_existing_manifest_when_draft_missing(tmp_path) -> None:
+    project_root, agents_file = make_project(tmp_path)
+    batch_id = "550e8400-e29b-41d4-a716-446655440008"
+    batch_root = project_root / ".polywiki" / "preview" / batch_id
+    preview_root = batch_root / "wiki"
+    preview_root.mkdir(parents=True)
+    preview_path = preview_root / "meeting_notes.md"
+    preview_path.write_text(
+        "# Team Sync\n\n## Attendees\n\nAlice\n\n## Summary\n\nUpdated preview content\n",
+        encoding="utf-8",
+    )
+    (batch_root / "manifest.json").write_text(
+        json.dumps(
+            {
+                "version": "0.1",
+                "batch_id": batch_id,
+                "source_path": "raw/team-sync.md",
+                "generated_at": "2026-04-15T00:00:00Z",
+                "changes": [
+                    {
+                        "action": "create",
+                        "path": "wiki/meeting_notes.md",
+                        "template": "meeting",
+                        "content": "# stale\n",
+                    }
+                ],
+                "warnings": [],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    validated = validate_batch_manifest(project_root, batch_id, agents_file)
+
+    assert validated.status == "manifest_ready_with_warnings"
+    assert validated.manifest.changes[0].content == preview_path.read_text(
+        encoding="utf-8"
+    )
+    warning_codes = {warning.code for warning in validated.warnings}
+    assert "missing_required_section" in warning_codes
