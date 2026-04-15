@@ -17,10 +17,11 @@ An agent can compile notes into a plain-markdown preview that a human can inspec
 - [x] Humans and AI CLIs can inspect, edit, diff, confirm, or abort preview batches safely. *(validated in Phase 3)*
 - [x] Every confirmed change remains reversible through Git-backed safety and rollback behavior. *(validated in Phase 3)*
 - [x] Operators can rely on stable JSON contracts, cleanup old preview batches, and follow source-install/demo docs. *(validated in Phase 4)*
+- [x] Completed phases 1-4 now have formal verification evidence and the milestone audit passes cleanly. *(validated in Phase 5)*
 
 ### Active
 
-- [ ] Backfill missing phase `VERIFICATION.md` artifacts for Phases 1-4 and re-run the milestone audit.
+- None — Phase 5 closed the verification-evidence gap and the milestone is ready for wrap-up.
 
 ### Out of Scope
 
@@ -57,6 +58,7 @@ An agent can compile notes into a plain-markdown preview that a human can inspec
 | Use global defaults plus project overrides | Supports multiple projects without duplicating template maintenance | Phase 1 complete |
 | Standardize `--json` errors through a shared envelope | Keeps headless automation stable without flattening command-specific success payloads | Phase 4 complete |
 | Add explicit orphan preview cleanup as a CLI command | Preserves batch coexistence while giving operators a documented retention workflow | Phase 4 complete |
+| Backfill verification inside the original phase directories | Closes the milestone audit gap without inventing fake feature ownership | Phase 5 complete |
 
 ## Evolution
 
@@ -76,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-15 after Phase 5 gap-closure planning*
+*Last updated: 2026-04-15 after Phase 5 verification backfill and audit closure*

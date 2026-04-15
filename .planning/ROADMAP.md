@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Ingest Preview Compilation** - Turn supported raw inputs into immutable preview batches plus manifest output. (completed 2026-04-15)
 - [x] **Phase 3: Validation, Diff, and Safe Apply** - Validate manifests and safely move reviewed preview content into `wiki/`. (completed 2026-04-15)
 - [x] **Phase 4: Hardening, JSON Contracts, and Demo** - Finish reliability, cleanup, test coverage, and onboarding artifacts. (completed 2026-04-15)
-- [ ] **Phase 5: Verification Backfill & Audit Closure** - Backfill missing phase verification artifacts and re-run the milestone audit.
+- [x] **Phase 5: Verification Backfill & Audit Closure** - Backfill missing phase verification artifacts and re-run the milestone audit. (completed 2026-04-15)
 
 ## Phase Details
 
@@ -100,10 +100,10 @@ Plans:
   1. Phase directories `01` through `04` each contain a formal `*-VERIFICATION.md` artifact with requirement coverage and evidence.
   2. Existing automated and demo evidence are captured into the verification reports instead of re-implementing shipped behavior.
   3. Re-running `/gsd-audit-milestone` no longer reports missing phase verification artifacts as blockers.
-**Plans**: 1 plan
+**Plans**: 1/1 plan complete
 
 Plans:
-- [ ] 05-01: Backfill phase verification reports for Phases 1-4 and re-audit the milestone
+- [x] 05-01: Backfill phase verification reports for Phases 1-4 and re-audit the milestone
 
 ## Progress
 
@@ -116,4 +116,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Ingest Preview Compilation | 3/3 | Complete | 2026-04-15 |
 | 3. Validation, Diff, and Safe Apply | 4/4 | Complete | 2026-04-15 |
 | 4. Hardening, JSON Contracts, and Demo | 3/3 | Complete | 2026-04-15 |
-| 5. Verification Backfill & Audit Closure | 0/1 | Not started | - |
+| 5. Verification Backfill & Audit Closure | 1/1 | Complete | 2026-04-15 |
