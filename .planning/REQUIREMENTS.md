@@ -7,7 +7,7 @@
 
 ### Project Setup
 
-- [ ] **INIT-01**: Operator can run `polywiki init <project>` to scaffold a project with `AGENTS.md`, `raw/`, `wiki/`, `.polywiki/`, and template directories.
+- [x] **INIT-01**: Operator can run `polywiki init <project>` to scaffold a project with `AGENTS.md`, `raw/`, `wiki/`, `.polywiki/`, and template directories.
 - [ ] **INIT-02**: Operator can complete a guided init wizard that writes the frozen `AGENTS.md` MVP fields and project template overrides.
 - [ ] **INIT-03**: Operator can inherit defaults from `~/.polywiki/global/` and override them per project without deep-merge surprises.
 
@@ -71,7 +71,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INIT-01 | Phase 1 | Pending |
+| INIT-01 | Phase 1 | Complete |
 | INIT-02 | Phase 1 | Pending |
 | INIT-03 | Phase 1 | Pending |
 | INGT-01 | Phase 2 | Pending |
