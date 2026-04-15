@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01: Scaffold the Python package, Typer app, shared models, and command registry
-- [ ] 01-02: Implement the `init` wizard plus global/project config loading
+- [x] 01-02: Implement the `init` wizard plus global/project config loading
 - [ ] 01-03: Implement frozen `AGENTS.md` schema parsing and template discovery
 
 ### Phase 2: Ingest Preview Compilation
