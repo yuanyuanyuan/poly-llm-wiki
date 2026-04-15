@@ -1,5 +1,6 @@
 import typer
 
+from polywiki.commands.ingest import ingest_command
 from polywiki.commands.init import init_command
 
 
@@ -16,3 +17,4 @@ def main() -> None:
 
 
 app.command(name="init")(init_command)
+app.command(name="ingest")(ingest_command)
