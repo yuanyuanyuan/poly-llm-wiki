@@ -8,8 +8,8 @@
 ### Project Setup
 
 - [x] **INIT-01**: Operator can run `polywiki init <project>` to scaffold a project with `AGENTS.md`, `raw/`, `wiki/`, `.polywiki/`, and template directories.
-- [ ] **INIT-02**: Operator can complete a guided init wizard that writes the frozen `AGENTS.md` MVP fields and project template overrides.
-- [ ] **INIT-03**: Operator can inherit defaults from `~/.polywiki/global/` and override them per project without deep-merge surprises.
+- [x] **INIT-02**: Operator can complete a guided init wizard that writes the frozen `AGENTS.md` MVP fields and project template overrides.
+- [x] **INIT-03**: Operator can inherit defaults from `~/.polywiki/global/` and override them per project without deep-merge surprises.
 
 ### Ingest
 
@@ -37,7 +37,7 @@
 
 ### Rules & Output
 
-- [ ] **RULE-01**: Project rules live in a structured `AGENTS.md` YAML file that matches the frozen MVP schema.
+- [x] **RULE-01**: Project rules live in a structured `AGENTS.md` YAML file that matches the frozen MVP schema.
 - [ ] **RULE-02**: Template validation checks required H2 sections defined by the chosen template key.
 - [ ] **RULE-03**: All primary commands (`init`, `ingest`, `manifest`, `diff`, `confirm`, `abort`) support stable `--json` success and error envelopes.
 
@@ -72,8 +72,8 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INIT-01 | Phase 1 | Complete |
-| INIT-02 | Phase 1 | Pending |
-| INIT-03 | Phase 1 | Pending |
+| INIT-02 | Phase 1 | Complete |
+| INIT-03 | Phase 1 | Complete |
 | INGT-01 | Phase 2 | Pending |
 | INGT-02 | Phase 2 | Pending |
 | INGT-03 | Phase 2 | Pending |
@@ -89,7 +89,7 @@
 | CONF-04 | Phase 3 | Pending |
 | CONF-05 | Phase 3 | Pending |
 | CONF-06 | Phase 4 | Pending |
-| RULE-01 | Phase 1 | Pending |
+| RULE-01 | Phase 1 | Complete |
 | RULE-02 | Phase 3 | Pending |
 | RULE-03 | Phase 4 | Pending |
 | QUAL-01 | Phase 4 | Pending |
@@ -102,4 +102,4 @@
 
 ---
 *Requirements defined: 2026-04-15*
-*Last updated: 2026-04-15 after initial definition*
+*Last updated: 2026-04-15 after Phase 1 completion*
