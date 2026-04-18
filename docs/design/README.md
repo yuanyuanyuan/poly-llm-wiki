@@ -9,6 +9,6 @@
 
 ## 迁移说明
 
-- 原 `docs/polywiki-design/` 已降级为 redirect 入口
+- 原 `docs/polywiki-design/` 已移除，不再保留 redirect 入口
 - 若需补充新的设计文档，请直接写入 `docs/design/` 或其子目录
 - 若有仓库内文档仍引用旧路径，应在后续修改中改为 `docs/design/`
