@@ -2,12 +2,13 @@
 
 ## 当前状态
 
-- 已发布版本：`v1.0 MVP`（2026-04-15）
-- 当前里程碑：`v1.1 Harness 规则体系`（已完成，2026-04-18）
+- 最新已发布版本：`v1.1 Harness 规则体系`（2026-04-18）
+- 上一个发布版本：`v1.0 MVP`（2026-04-15）
+- 当前里程碑：`待定义`（准备启动下一轮范围定义）
 - v1.0 里程碑结果：`5` 个阶段、`14` 个计划、`40` 个任务全部完成，正式审计已通过
 - 当前产品：本地优先、CLI-first 的知识编译器，已支持 `init`、`ingest`、`manifest`、`diff`、`confirm`、`abort`、`cleanup`
-- 当前 Harness 进展：Phase 6–8 已全部完成，`scripts/harness/` 六件套、hook 安装器、runtime docs 对齐与 gap closure 验证均已落地
-- 发布归档：`.planning/MILESTONES.md`、`.planning/milestones/v1.0-ROADMAP.md`、`.planning/milestones/v1.0-MILESTONE-AUDIT.md`
+- 当前 Harness 状态：v1.1 已归档，Phase 6–8 全部完成，`scripts/harness/` 六件套、hook 安装器、runtime docs 对齐与 gap closure 验证均已落地
+- 发布归档：`.planning/MILESTONES.md`、`.planning/milestones/v1.0-ROADMAP.md`、`.planning/milestones/v1.0-MILESTONE-AUDIT.md`、`.planning/milestones/v1.1-ROADMAP.md`、`.planning/milestones/v1.1-MILESTONE-AUDIT.md`
 
 ## 这是什么
 
@@ -28,19 +29,17 @@ PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生�
 - [x] 建立 `rules/` 规则资产树，覆盖 6 个元规则、7 个职能目录和 `rules/phases/` 阶段映射。— `v1.1 Phase 7`
 - [x] 交付 `scripts/harness/` 六件套、clone-local hook 安装器和完整 preflight，并让 docs drift 纳入自动化护栏。— `v1.1 Phase 8`
 
-## 当前里程碑：v1.1 Harness 规则体系
+## 下一里程碑：待定义
 
-**目标：** 为 `poly-llm-wiki` 建立一套可读、可执行、可校验的 Harness 规则体系，让新代理能安全地区分工具仓与实例仓，并通过 `scripts/harness/` 与 git hook 获得确定性护栏。
+**状态：** `v1.1 Harness 规则体系` 已完成并归档；下一轮范围尚未定义。
 
-**目标特性：**
-- 建立 `rules/` 规则资产体系，覆盖元规则、职能规则与 `rules/phases/` 映射。
-- 引入 `scripts/harness/` 套件和 `run.py` / `install-hooks.py`，将确定性检查与 pre-commit 硬护栏落地。
-- 新建 `CLAUDE.md` 并更新 `AGENTS.md`，明确两仓模型、规则加载协议、反馈协议和安全不变量。
-- 将 Harness 相关设计文档统一到 `docs/` 入口，形成长期可维护的文档资产。
+**默认目标：** 在不削弱 `wiki/` 显式确认和 Git-backed 恢复不变量的前提下，优先选择一个能直接提升日常使用价值的下一里程碑。
 
-**设计输入：**
-- `docs/superpowers/specs/2026-04-17-harness-rules-design-merged.md`
-- `docs/RULES-BLINDSPOTS-and-rationale.md`
+**启动输入：**
+- `.planning/milestones/v1.1-ROADMAP.md`
+- `.planning/milestones/v1.1-REQUIREMENTS.md`
+- `.planning/milestones/v1.1-MILESTONE-AUDIT.md`
+- `.planning/RETROSPECTIVE.md`
 
 ## 后续候选里程碑
 
@@ -105,4 +104,4 @@ PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生�
 3. 审核后续候选里程碑，决定哪些进入下一轮范围定义。
 
 ---
-*最后更新：2026-04-18，第 8 阶段完成后*
+*最后更新：2026-04-18，v1.1 里程碑归档后*

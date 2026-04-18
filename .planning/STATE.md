@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: PolyWiki 将先建立新的文档入口和代理契约，再补齐规则资产与安全模型，最后实现 `scripts/harness/` 自动化套件与完整验证路径，确保 Harness 体系本身可读、可执行、可校验。
-status: Milestone complete
-last_updated: "2026-04-18T11:12:56.642Z"
+status: Planning next milestone
+last_updated: "2026-04-18T11:46:37Z"
 progress:
   total_phases: 3
   completed_phases: 3
@@ -19,14 +19,14 @@ progress:
 参见：.planning/PROJECT.md（更新于 2026-04-18）
 
 **核心价值：** 一个智能体可以将笔记编译成纯 markdown 预览，人类可以在任何内容进入规范 wiki 之前对其进行审查并显式批准。
-**当前重点：** `v1.1 Harness 规则体系` 已完成，等待安全复核或下一里程碑定义
+**当前重点：** 规划下一里程碑
 
 ## 当前位置
 
-里程碑：`v1.1 Harness 规则体系`
-状态：`v1.1` 里程碑完成
-最近完成：`08-04` gap closure、`08-VERIFICATION.md` re-verification passed、Phase 8 收口
-最后活动：2026-04-18 — 关闭 `QUAL-02` gap，Phase 8 verifier 改判 `passed`
+里程碑：`v1.1 Harness 规则体系（已归档）`
+状态：`等待 /gsd-new-milestone`
+最近完成：`v1.1-MILESTONE-AUDIT.md`、`v1.1-ROADMAP.md`、`v1.1-REQUIREMENTS.md` 归档完成
+最后活动：2026-04-18 — 完成 v1.1 归档、审计收口与 UAT 收尾
 进度：██████████ 100%
 
 ## 绩效指标
@@ -35,7 +35,7 @@ progress:
 
 - 完成的计划总数：10
 - 待处理计划总数：0
-- 已归档里程碑：1
+- 已归档里程碑：2
 - 平均持续时间：待后续阶段补充统计
 - 总执行时间：未统计
 
@@ -60,8 +60,8 @@ progress:
 - 已完成阶段：3
 - 已完成计划：10
 - 已规划未完成计划：0
-- Git 提交：0（本次运行未获显式提交请求）
-- 当前执行产物：`docs/README.md`、`docs/design/`、`CLAUDE.md`、`AGENTS.md`、`rules/meta/`、`rules/{dev,test,commit,review,ops,docs,lint}/`、`rules/phases/`、`scripts/harness/` 六件套、`.planning/phases/08-harness/{08-CONTEXT.md,08-RESEARCH.md,08-01-PLAN.md,08-02-PLAN.md,08-03-PLAN.md,08-04-PLAN.md,08-01-SUMMARY.md,08-02-SUMMARY.md,08-03-SUMMARY.md,08-04-SUMMARY.md,08-VERIFICATION.md}`、Phase 6/7 artifacts
+- Git 提交：7（`v1.0` → `v1.1` 范围）
+- 当前执行产物：`.planning/MILESTONES.md`、`.planning/milestones/v1.1-ROADMAP.md`、`.planning/milestones/v1.1-REQUIREMENTS.md`、`.planning/milestones/v1.1-MILESTONE-AUDIT.md`、`.planning/RETROSPECTIVE.md`
 
 ## 累积上下文
 
@@ -80,15 +80,14 @@ progress:
 
 ### 阻碍/顾虑
 
-- `workflow.security_enforcement=true`，且当前阶段尚无 `08-SECURITY.md`；如要继续推进发布前闭环，下一步应运行 `/gsd-secure-phase 8`。
 - 当前仓库仍有多项未提交/未跟踪变更；如需保存回滚点，请显式要求 commit。
 
 ### 下步建议
 
-- 运行 `/gsd-secure-phase 8` 完成安全复核闭环
-- 运行 `/gsd-progress` 查看里程碑完成后的路线图状态
-- 如需审阅本阶段最终结果，阅读 `.planning/phases/08-harness/08-VERIFICATION.md`
-- 如需保存当前阶段成果，请明确要求创建 git commit
+- 运行 `/gsd-new-milestone` 定义下一轮需求与路线图
+- 运行 `/gsd-progress` 查看当前归档后的项目状态
+- 如需复盘 v1.1，阅读 `.planning/milestones/v1.1-MILESTONE-AUDIT.md`
+- 如需后续归档 phase 目录，可运行 `/gsd-cleanup`
 
 ## 会话连续性
 
