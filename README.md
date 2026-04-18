@@ -39,6 +39,8 @@ git add .
 git commit -m "initial"
 ```
 
+This also generates `AGENTS.md` (project configuration and agent rules) and seeds `schema/templates/` with the default templates.
+
 Add raw notes and compile them into a preview batch:
 
 ```bash
@@ -78,6 +80,35 @@ Clean orphan preview batches older than the default 30-day retention window:
 polywiki cleanup --json
 polywiki cleanup --days 45
 ```
+
+## Interactive Init Wizard
+
+Run `polywiki init <project>` without `--json` to launch an interactive wizard that asks 8 configuration questions:
+
+1. **Project name** — defaults to the directory name you passed.
+2. **Domain** — `product`, `research`, `personal`, `engineering`, or `other`.
+3. **Common ingest types** — comma-separated from `meeting`, `decision`, `competitor`, `research`, `daily`, `note`.
+4. **Wiki link style** — `wikilink` (`[[Title]]`) or `markdown` (`[Title](Title.md)`).
+5. **Owner inference** — whether to infer document owners from signature lines like `— Alice`.
+6. **Auto summary** — whether to auto-summarize meeting notes into at most 3 bullet points.
+7. **Action items rollup** — whether to aggregate action items into a dedicated `actions.md` file.
+8. **Forbidden terms** — comma-separated list of terms that must never enter `wiki/`.
+
+Answers are written into `AGENTS.md` as the project's canonical configuration.
+
+## Templates
+
+PolyWiki uses a three-layer template architecture:
+
+1. **Packaged templates** — shipped with the tool (`src/polywiki/assets/templates/`).
+2. **Global templates** — placed in `~/.polywiki/global/templates/` and shared across all projects on the machine.
+3. **Project templates** — placed in `schema/templates/` inside each project.
+
+Later layers override earlier ones for templates with the same name. During `init`, default templates are automatically copied into `schema/templates/` so you can customize them per-project.
+
+## Global Configuration
+
+Place a `global.yaml` (or `defaults.yaml`) in `~/.polywiki/global/` to set machine-wide defaults. These defaults are merged into every project, and any value set in the project's `AGENTS.md` takes precedence. The same keys accepted by `AGENTS.md` (project domain, link style, owner inference, etc.) can be used in the global file.
 
 ## JSON Contract
 

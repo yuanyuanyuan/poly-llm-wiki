@@ -4,7 +4,7 @@
 
 PolyWiki 是本地优先、CLI-first、智能体原生的知识编译器。它把经过筛选的 `raw/` 笔记编译成可审查的普通 Markdown 预览，让人类或 AI CLI 先审阅和精炼，再通过显式确认与 Git-backed 安全检查写入规范 `wiki/`。
 
-当前仓库 `poly-llm-wiki` 是 PolyWiki 工具仓，当前里程碑是 `v1.1 Harness 规则体系`：建立 `CLAUDE.md` / `AGENTS.md`、`rules/`、`scripts/harness/` 和相关文档入口，让代理可以安全地区分工具仓与实例仓。
+当前仓库 `poly-llm-wiki` 是 PolyWiki 工具仓，当前里程碑是 `v1.1 Harness 规则体系`：建立 `CLAUDE.md` / `AGENTS.md`、`rules/`、`scripts/harness/` 和相关文档入口，让代理可以安全地区分工具仓与实例仓。v1.1 已完成归档，当前正在规划下一里程碑。
 
 核心价值不变：智能体可以生成和整理预览，人类必须在内容进入规范 `wiki/` 前获得清晰 diff 并显式确认。
 
@@ -38,11 +38,12 @@ PolyWiki 是本地优先、CLI-first、智能体原生的知识编译器。它�
 - `e2eTestDemoEnv/`：可重置的 E2E 演示环境，按工具仓测试资产处理。
 - `docs/README.md`：仓库文档统一入口。
 - `docs/design/`：设计文档规范根目录。
-- `docs/superpowers/specs/`：规格与合并设计文档。
+- `docs/archive/v1.1-harness/`：已归档的 v1.1 Harness 规格与合并设计文档。
+- `docs/backlog/`：候选特性与改进想法的存放位置。
 - `rules/`：Harness 规则资产；行动前优先读取 `rules/meta/*.md`。
 - `rules/meta/05-impact-assessment.md`：影响范围评估的规范元规则。
 - `rules/phases/`：与 `.planning/phases/` 对应的阶段补充规则。
-- `scripts/`：辅助脚本；`scripts/harness/` 是当前的 deterministic preflight and hook suite，`run.py` 是统一入口，`install-hooks.py` 安装的是当前 clone 的 clone-local Git hooks。
+- `scripts/`：辅助脚本；`scripts/harness/` 是当前的 deterministic preflight and hook suite，`run.py` 是统一入口，`install-hooks.py` 安装的是当前 clone 的 clone-local Git hooks（安装 `pre-commit` 和 `commit-msg` 钩子）。
 - `.planning/`：GSD 规划、需求、路线图、状态和 phase artifacts 的权威来源。
 - 仓库外的 PolyWiki 实例：独立 Git 边界，任何 `wiki/` 写入或高风险操作都需要显式确认。
 
@@ -52,7 +53,7 @@ PolyWiki 是本地优先、CLI-first、智能体原生的知识编译器。它�
 2. **读取项目状态**：阶段级工作先读 `.planning/PROJECT.md`、`.planning/REQUIREMENTS.md`、`.planning/ROADMAP.md` 和 `.planning/STATE.md`。
 3. **加载规则**：先读 `rules/meta/*.md`，再按 Scene Mapping 读取任务对应职能规则；若目录尚未存在或为空，默认回退到 `rules/dev/*.md` 并记录回退；如果当前 roadmap phase 有匹配文件，再额外读取 `rules/phases/<phase>.md`。
 4. **执行任务**：保持 retrieval-led reasoning，先读相关文件再修改，尽量做最小且可验证的变更。
-5. **使用预检**：需要确定性检查时优先使用 `scripts/harness/`；当前 clone 中存在该套件时，优先运行 `python scripts/harness/run.py --pre <workflow>`。
+5. **使用预检**：需要确定性检查时优先使用 `scripts/harness/`；当前 clone 中存在该套件时，优先运行 `python scripts/harness/run.py --pre <workflow>`。支持 `dev`、`test`、`rules`、`commit`、`all` 五个 workflow。
 6. **行动后检查**：按 `rules/meta/05-impact-assessment.md` 运行影响范围判断、自检、测试或文档检查；Large/Critical 或涉及实例仓、`wiki/`、Git 高风险操作时请求更强审查和人类确认。
 7. **错误反馈**：如果出错，判断是一次性失误还是规则缺陷；规则缺陷应更新 `rules/` 并在可用时运行 `scripts/harness/run.py --pre rules`。
 
@@ -67,6 +68,7 @@ PolyWiki 是本地优先、CLI-first、智能体原生的知识编译器。它�
 | 操作 wiki 实例、`raw/`、`ingest` | `rules/ops/*.md` |
 | 代码 review、后验检查 | `rules/review/*.md` |
 | 代码编写、重构、bug 修复等开发任务 | `rules/dev/*.md` |
+| 规则修改、规则审计、meta 规则更新 | `rules/review/*.md` + `rules/docs/*.md` |
 | 未匹配任何场景 | 默认加载 `rules/dev/*.md` |
 
 > 工具链中立原则：规则描述必须达成的结果，不绑定特定 AI CLI、Skill 或子代理实现。如果当前工具内置工作流已经覆盖同一结果，无需重复执行；如果跳过关键结果，规则仍然生效。
