@@ -3,8 +3,10 @@
 ## 当前状态
 
 - 已发布版本：`v1.0 MVP`（2026-04-15）
-- 里程碑结果：`5` 个阶段、`14` 个计划、`40` 个任务全部完成，正式审计已通过
+- 当前里程碑：`v1.1 Harness 规则体系`（已完成，2026-04-18）
+- v1.0 里程碑结果：`5` 个阶段、`14` 个计划、`40` 个任务全部完成，正式审计已通过
 - 当前产品：本地优先、CLI-first 的知识编译器，已支持 `init`、`ingest`、`manifest`、`diff`、`confirm`、`abort`、`cleanup`
+- 当前 Harness 进展：Phase 6–8 已全部完成，`scripts/harness/` 六件套、hook 安装器、runtime docs 对齐与 gap closure 验证均已落地
 - 发布归档：`.planning/MILESTONES.md`、`.planning/milestones/v1.0-ROADMAP.md`、`.planning/milestones/v1.0-MILESTONE-AUDIT.md`
 
 ## 这是什么
@@ -22,8 +24,25 @@ PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生�
 - [x] 通过 `manifest` / `diff` / `confirm` / `abort` 安全地审阅与应用 wiki 变更。— `v1.0`
 - [x] 为主要命令提供稳定的 `--json` 协议、预览清理和终端演示。— `v1.0`
 - [x] 为第 1–4 阶段补齐正式验证证据，并使里程碑审计通过。— `v1.0`
+- [x] 建立文档统一入口与代理契约，使新代理能通过 `CLAUDE.md` / `AGENTS.md` 理解双仓边界。— `v1.1 Phase 6`
+- [x] 建立 `rules/` 规则资产树，覆盖 6 个元规则、7 个职能目录和 `rules/phases/` 阶段映射。— `v1.1 Phase 7`
+- [x] 交付 `scripts/harness/` 六件套、clone-local hook 安装器和完整 preflight，并让 docs drift 纳入自动化护栏。— `v1.1 Phase 8`
 
-## 下个里程碑目标
+## 当前里程碑：v1.1 Harness 规则体系
+
+**目标：** 为 `poly-llm-wiki` 建立一套可读、可执行、可校验的 Harness 规则体系，让新代理能安全地区分工具仓与实例仓，并通过 `scripts/harness/` 与 git hook 获得确定性护栏。
+
+**目标特性：**
+- 建立 `rules/` 规则资产体系，覆盖元规则、职能规则与 `rules/phases/` 映射。
+- 引入 `scripts/harness/` 套件和 `run.py` / `install-hooks.py`，将确定性检查与 pre-commit 硬护栏落地。
+- 新建 `CLAUDE.md` 并更新 `AGENTS.md`，明确两仓模型、规则加载协议、反馈协议和安全不变量。
+- 将 Harness 相关设计文档统一到 `docs/` 入口，形成长期可维护的文档资产。
+
+**设计输入：**
+- `docs/superpowers/specs/2026-04-17-harness-rules-design-merged.md`
+- `docs/RULES-BLINDSPOTS-and-rationale.md`
+
+## 后续候选里程碑
 
 - `QUERY-01`：为 wiki 增加专用查询命令
 - `UNDO-01`：提供围绕安全 Git 恢复的撤销能力
@@ -44,8 +63,8 @@ PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生�
 
 - 目标用户是一人制、AI 原生的构建者，兼顾产品、设计、工程、运营和学习工作。
 - v1.0 已验证“原始笔记 → 预览 → 审核 → 确认”的本地优先闭环在终端与 SSH 工作流中可行。
-- 当前代码基线约为 `4216` 行 Python（`src/` + `tests`），并以 `46 passed` 的回归结果完成里程碑收尾。
-- 规划文档已归档到 `.planning/milestones/`；下一里程碑需要通过 `/gsd-new-milestone` 重新定义需求与路线图。
+- 当前代码基线约为 `4216` 行 Python（`src/` + `tests`），并在 v1.1 收尾时通过了前序阶段回归门 `46 passed` 与 Harness 定向回归 `20 passed`。
+- 规划文档已归档到 `.planning/milestones/`；`v1.1 Harness 规则体系` 已于 2026-04-17 初始化，并于 2026-04-18 完成第 `6`、`7`、`8` 三个阶段及 `08-04` gap closure。
 - 阶段执行历史继续保留在 `.planning/phases/`；如需搬迁可后续运行 `/gsd-cleanup`。
 
 ## 约束
@@ -53,7 +72,7 @@ PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生�
 - **运行时**：CLI 优先于 Linux/WSL/SSH — 每个主要命令必须支持无头运行并支持 `--json`。
 - **存储**：本地优先的文件系统布局 — 预览和 wiki 产物保持为普通文件和目录。
 - **安全性**：在写入 `wiki/` 之前，人类确认是强制性的。
-- **兼容性**：项目规则存在于 `AGENTS.md` 中的结构化 YAML 中，必须保持与未来 DSL 的前向兼容。
+- **兼容性**：`AGENTS.md` 是简洁运行时合同，长期规则资产沉淀在 `rules/`；未来 DSL 必须保持与这些文本规则的前向兼容。
 - **范围**：在下一里程碑正式定义前，先保持 v1.0 的 CLI-first、Git-backed 范围边界不扩张。
 
 ## 关键决策
@@ -68,6 +87,22 @@ PolyWiki 是一款本地优先、编辑器无关的知识编译器，面向生�
 | 通过共享的信封标准化 `--json` 错误 | 保持无头自动化稳定，而无需扁平化命令特定的成功载荷 | v1.0 已验证 |
 | 将显式的孤儿预览清理作为 CLI 命令添加 | 在保留批次共存的同时，为运维人员提供文档化的保留工作流 | v1.0 已验证 |
 | 在原始阶段目录内回填验证 | 在不虚构功能归属的情况下关闭里程碑审计缺口 | v1.0 已验证 |
+| 将 Harness 规则固化为 `rules/` + `scripts/harness/` | 让安全边界和流程约束成为长期资产，而不是依赖代理临时记忆 | `rules/` 已于 v1.1 Phase 7 验证；`scripts/harness/` 已于 v1.1 Phase 8 + 08-04 gap closure 验证 |
+| 继续沿用 Git-backed `wiki/` 安全不变量 | 新的 Harness 体系不能削弱显式确认和可回滚边界 | v1.1 已验证 |
+
+## 演进
+
+本文档在阶段切换和里程碑边界更新。
+
+**每次阶段切换后：**
+1. 如有需求被验证，移动到已验证能力并记录阶段来源。
+2. 如有范围收缩或扩张，更新当前里程碑目标和后续候选里程碑。
+3. 如有新的关键决策，补充到关键决策表。
+
+**每次里程碑完成后：**
+1. 复核“这是什么”和“核心价值”是否仍准确。
+2. 更新当前状态、背景和约束，使其反映最新交付。
+3. 审核后续候选里程碑，决定哪些进入下一轮范围定义。
 
 ---
-*最后更新：2026-04-15，于 v1.0 里程碑归档后*
+*最后更新：2026-04-18，第 8 阶段完成后*
